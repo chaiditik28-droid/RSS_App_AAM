@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>RSS : Risk Safety Suggestion — AAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f1f5f9;--card:#fff;--border:#e2e8f0;--bd:#cbd5e1;
+  --text:#1e293b;--muted:#64748b;--dim:#94a3b8;
+  --blue:#1d4ed8;--green:#059669;--red:#dc2626;--amber:#d97706;
+  --purple:#7c3aed;--orange:#ea580c;--teal:#0891b2;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.06);
+  --shL:0 8px 32px rgba(0,0,0,.12);
+}
+html,body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+#topbar{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:10px 16px;box-shadow:0 2px 10px rgba(30,58,138,.3);}
+#ti{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.logo{background:#fff;color:#1e3a8a;font-weight:900;padding:4px 9px;border-radius:6px;font-size:14px;letter-spacing:1px;flex-shrink:0;}
+.atitle{font-size:16px;font-weight:800;color:#fff;line-height:1.2;}
+.asub{font-size:10px;color:#93c5fd;}
+.docn{margin-left:auto;font-size:10px;color:#93c5fd;background:rgba(255,255,255,.12);padding:3px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.18);}
+#sw{display:flex;align-items:center;gap:5px;font-size:11px;color:#93c5fd;padding:4px 10px;background:rgba(255,255,255,.1);border-radius:5px;cursor:pointer;}
+#sw:hover{background:rgba(255,255,255,.2);}
+.dot{width:7px;height:7px;border-radius:50%;background:#10b981;animation:bk 2s infinite;flex-shrink:0;}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+#fbb{background:#fff7ed;border-bottom:2px solid #fed7aa;padding:6px 16px;display:none;}
+#fbb-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#tabbar{background:#fff;border-bottom:2px solid var(--border);box-shadow:var(--sh);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+#tbi{max-width:1400px;margin:0 auto;display:flex;min-width:max-content;padding:0 6px;}
+.tb{padding:10px 13px;border:none;cursor:pointer;font-size:12px;font-weight:700;font-family:'Sarabun',sans-serif;background:transparent;color:var(--muted);border-bottom:3px solid transparent;transition:all .18s;border-radius:4px 4px 0 0;margin-bottom:-2px;white-space:nowrap;}
+.tb:hover{color:var(--text);background:#f8fafc;}
+.tb-home.on{color:#059669;border-color:#059669;background:#ecfdf5;}
+.tb-em.on{color:#059669;border-color:#059669;background:#ecfdf5;}
+.tb-all.on{color:#0891b2;border-color:#0891b2;background:#ecfeff;}
+.tb-jp.on{color:#7c3aed;border-color:#7c3aed;background:#f5f3ff;}
+.tb-kp.on{color:#0891b2;border-color:#0891b2;background:#ecfeff;}
+.tb-sv.on{color:#ea580c;border-color:#ea580c;background:#fff7ed;}
+.tb-db.on{color:#1d4ed8;border-color:#1d4ed8;background:#eff6ff;}
+#main{max-width:1400px;margin:0 auto;padding:12px;}
+.pn{display:none;}.pn.on{display:block;}
+/* LANDING */
+.land-hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-radius:18px;padding:36px 20px;margin-bottom:20px;color:#fff;text-align:center;}
+.land-hero h1{font-size:26px;font-weight:900;margin-bottom:8px;}
+.land-hero p{font-size:13px;color:#bfdbfe;margin-bottom:24px;line-height:1.7;}
+.land-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1d4ed8;border:none;border-radius:14px;padding:14px 28px;font-size:17px;font-weight:900;font-family:'Sarabun',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:all .2s;}
+.land-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.22);}
+.land-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:0 auto;}
+.land-step{background:#fff;border-radius:12px;padding:18px;box-shadow:var(--sh);border:1px solid var(--border);text-align:center;}
+.land-step-icon{font-size:30px;margin-bottom:8px;}
+.land-step-title{font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px;}
+.land-step-desc{font-size:11px;color:var(--muted);line-height:1.6;}
+/* STAT CARDS */
+.scs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;}
+@media(min-width:600px){.scs{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:900px){.scs{grid-template-columns:repeat(5,1fr);}}
+.sc{background:#fff;border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);border:2px solid transparent;position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor;opacity:.15;}
+.sc:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12);}
+.sv{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.5px;}
+.sl{font-size:10px;color:var(--muted);margin-top:3px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;}
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px;}
+@media(min-width:900px){.charts-grid{grid-template-columns:1fr 1fr;}}
+.charts-grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px;}
+@media(min-width:700px){.charts-grid3{grid-template-columns:1fr 1fr;}}
+@media(min-width:1100px){.charts-grid3{grid-template-columns:1fr 1fr 1fr;}}
+.chart-card{background:#fff;border-radius:14px;border:1px solid #e8edf3;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s;}
+.chart-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.1);transform:translateY(-2px);}
+.chart-title{font-size:10px;font-weight:800;color:#475569;margin-bottom:8px;padding-bottom:6px;border-bottom:1.5px solid #f1f5f9;display:flex;align-items:center;gap:4px;letter-spacing:.4px;text-transform:uppercase;}
+/* TABLE */
+.fbr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.fb{padding:4px 10px;border-radius:18px;border:1px solid var(--border);cursor:pointer;font-size:11px;font-weight:600;font-family:'Sarabun',sans-serif;background:#fff;color:var(--muted);transition:all .15s;}
+.tw{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:auto;box-shadow:var(--sh);-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px;}
+thead tr{background:#f8fafc;border-bottom:2px solid var(--border);}
+th{padding:9px 10px;text-align:left;font-weight:700;font-size:11px;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+tbody tr:hover{background:#fafafa;}
+td{padding:7px 10px;vertical-align:middle;}
+.badge{padding:3px 8px;border-radius:12px;font-size:10px;font-weight:700;display:inline-block;white-space:nowrap;}
+.btn{padding:4px 9px;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:600;font-family:'Sarabun',sans-serif;transition:opacity .15s;white-space:nowrap;}
+.btn:hover{opacity:.82;}
+.b-blue{background:#1d4ed8;color:#fff;}.b-green{background:#059669;color:#fff;}
+.b-red{background:#dc2626;color:#fff;}.b-gray{background:#e2e8f0;color:#475569;}
+.b-purple{background:#7c3aed;color:#fff;}.b-orange{background:#ea580c;color:#fff;}
+.b-teal{background:#0891b2;color:#fff;}.b-out{background:#fff;color:var(--muted);border:1px solid var(--bd);}
+/* FORM */
+.card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;box-shadow:var(--sh);}
+.rh{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--border);}
+.sbox{border-radius:10px;padding:14px;margin-bottom:12px;border:1.5px solid;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px;}
+.lb{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px;}
+input[type=text],input[type=date],textarea,select{width:100%;padding:8px 10px;background:#fff;border:1.5px solid var(--bd);border-radius:7px;color:var(--text);font-size:13px;font-family:'Sarabun',sans-serif;outline:none;transition:border .18s;}
+input:focus,textarea:focus,select:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.1);}
+select{cursor:pointer;}textarea{resize:vertical;}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;}
+.ci{display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 10px;border-radius:7px;background:#f8fafc;border:1.5px solid var(--border);transition:all .13s;user-select:none;}
+.ci.on{background:#eff6ff;border-color:#3b82f6;}
+.ci input{accent-color:#1d4ed8;width:13px;height:13px;cursor:pointer;flex-shrink:0;}
+.ci span{font-size:12px;color:var(--muted);}.ci.on span{color:#1d4ed8;font-weight:600;}
+.ri{display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 12px;border-radius:7px;background:#f8fafc;border:1.5px solid var(--border);margin-bottom:5px;transition:all .13s;user-select:none;}
+.ri input{width:13px;height:13px;cursor:pointer;flex-shrink:0;}
+.ri .rlv{font-weight:800;font-size:13px;}.ri .rds{font-size:12px;color:var(--muted);}
+.ib{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:9px;padding:10px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;}
+.ib:hover{border-color:#3b82f6;background:#eff6ff;}
+/* SIGNATURE */
+.sig-wrap{border:1.5px solid;border-radius:10px;overflow:hidden;background:#fafcff;margin-bottom:4px;}
+.sig-tabs{display:flex;border-bottom:1px solid #e0e7ff;}
+.sig-tab{flex:1;padding:7px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:600;font-family:'Sarabun',sans-serif;color:var(--muted);}
+.sig-tab.on{background:#eff6ff;color:#1d4ed8;border-bottom:2px solid #1d4ed8;}
+.sig-panel{display:none;padding:8px;}.sig-panel.on{display:block;}
+.sig-type-inp{width:100%;border:1px solid #e0e7ff;border-radius:6px;padding:8px 12px;font-size:22px;font-style:italic;font-weight:700;color:#1a3a8f;letter-spacing:2px;font-family:'Sarabun',sans-serif;outline:none;background:#fff;}
+.sig-preview{padding:6px 12px;min-height:46px;font-size:26px;font-style:italic;font-weight:700;color:#1a3a8f;letter-spacing:2px;text-align:center;}
+.sigclear{margin-top:4px;padding:3px 10px;background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;border-radius:4px;cursor:pointer;font-size:11px;font-family:'Sarabun',sans-serif;}
+/* TOAST */
+.tbar{display:none;border-radius:8px;padding:10px 14px;margin-bottom:12px;text-align:center;font-size:13px;font-weight:600;}
+.tbar.on{display:block;}
+.tok{background:#ecfdf5;border:1.5px solid #10b981;color:#065f46;}
+.tfl{position:fixed;bottom:16px;right:16px;z-index:99999;padding:10px 16px;border-radius:9px;font-weight:700;font-size:13px;font-family:'Sarabun',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);animation:si .28s ease;max-width:calc(100vw - 32px);}
+@keyframes si{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* ACTION PANEL */
+.ap{background:#fff;border-radius:12px;padding:16px;margin-top:12px;box-shadow:var(--shL);border:1px solid var(--border);}
+.ain{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;background:#f8fafc;border-radius:8px;padding:10px;border:1px solid var(--border);}
+.ak{font-size:11px;color:var(--muted);display:block;margin-bottom:2px;}
+.av{font-size:13px;font-weight:600;}
+.abt{display:flex;gap:8px;flex-wrap:wrap;}
+.abt button{flex:1;min-width:120px;padding:9px 8px;border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;font-family:'Sarabun',sans-serif;transition:all .18s;}
+.abt button:hover{opacity:.85;}
+.bsub{width:100%;padding:13px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;font-family:'Sarabun',sans-serif;transition:all .18s;}
+.bsub:hover{opacity:.92;transform:translateY(-1px);}
+/* MODAL */
+#movl{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);z-index:9999;align-items:flex-start;justify-content:center;padding:8px;overflow-y:auto;}
+#movl.on{display:flex;}
+#mbox{background:#fff;border-radius:14px;width:100%;max-width:870px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.22);}
+#mhdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:10;border-radius:14px 14px 0 0;}
+#mhdr span{font-weight:700;font-size:13px;color:#1d4ed8;}
+.logit{padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px;}
+.logit:last-child{border-bottom:none;}
+/* FIREBASE MODAL */
+#fb-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(4px);z-index:99999;align-items:flex-start;justify-content:center;padding:8px;overflow-y:auto;}
+#fb-modal.on{display:flex;}
+#fb-mbox{background:#fff;border-radius:18px;width:100%;max-width:700px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.3);}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:#f1f5f9;}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+/* RESPONSIVE */
+@media(max-width:700px){
+  .g4,.g3,.g2{grid-template-columns:1fr 1fr;}
+  .charts-grid,.charts-grid3{grid-template-columns:1fr;}
+  .scs{grid-template-columns:repeat(3,1fr);}
+  .ain{grid-template-columns:1fr 1fr;}
+  .land-steps{grid-template-columns:1fr;}
+  .abt{flex-direction:column;}
+}
+@media(min-width:700px){.scs{grid-template-columns:repeat(5,1fr);}}
+/* PASSWORD MODAL */
+#pw-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);z-index:999999;align-items:center;justify-content:center;padding:16px;}
+#pw-overlay.on{display:flex;}
+#pw-box{background:#fff;border-radius:20px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden;}
+#pw-hdr{padding:20px 24px 16px;text-align:center;}
+#pw-icon{font-size:44px;margin-bottom:8px;}
+#pw-title{font-size:17px;font-weight:900;color:#1e293b;}
+#pw-sub{font-size:12px;color:#64748b;margin-top:4px;}
+#pw-body{padding:0 24px 24px;}
+#pw-inp{width:100%;padding:11px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:16px;font-family:'Sarabun',sans-serif;outline:none;text-align:center;letter-spacing:3px;transition:border .2s;}
+#pw-inp:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12);}
+#pw-err{font-size:12px;color:#dc2626;text-align:center;margin-top:6px;min-height:18px;font-weight:600;}
+#pw-btn{width:100%;margin-top:12px;padding:12px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'Sarabun',sans-serif;cursor:pointer;transition:opacity .18s;}
+#pw-btn:hover{opacity:.88;}
+#pw-cancel{width:100%;margin-top:8px;padding:9px;background:transparent;color:#94a3b8;border:none;font-size:13px;font-family:'Sarabun',sans-serif;cursor:pointer;}
+#pw-cancel:hover{color:#475569;}
+/* PASSWORD INDICATOR */
+.pw-lock{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#94a3b8;padding:2px 7px;background:#f1f5f9;border-radius:10px;margin-left:6px;vertical-align:middle;}
+/* PDF STYLES */
+.pf{font-family:'Sarabun',sans-serif;font-size:12px;color:#000;background:#fff;border:2px solid #333;}
+.ph{background:linear-gradient(to right,#1a3a8f,#2b5ce6);display:flex;align-items:stretch;}
+.ph-logo{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px;min-width:68px;}
+.ph-aam{font-weight:900;font-size:17px;color:#1a3a8f;letter-spacing:1px;border:2px solid #1a3a8f;padding:2px 6px;border-radius:2px;}
+.ph-tri{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:12px solid #1a3a8f;margin-top:3px;}
+.ph-t{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;}
+.ph-t span{font-size:26px;font-weight:900;color:#fff;letter-spacing:2px;font-style:italic;}
+.pr1{display:grid;grid-template-columns:3fr 2fr 2fr 1.5fr;border-bottom:1px solid #555;}
+.pr1c{padding:5px 9px;border-right:1px solid #555;}.pr1c:last-child{border-right:none;}
+.pul{font-size:11px;text-decoration:underline;font-weight:600;}
+.pval{border-bottom:1px solid #000;min-height:17px;padding-bottom:2px;margin-top:2px;font-size:12.5px;font-weight:600;}
+.pr2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+.pr2c{padding:5px 9px;border-right:1px solid #555;}.pr2c:last-child{border-right:none;}
+.pslbl{font-weight:700;font-size:11.5px;text-decoration:underline;margin-bottom:3px;}
+.pline{border-bottom:1px solid #666;min-height:17px;font-size:12px;}
+.pr3{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+.pr3L{padding:5px 9px;border-right:1px solid #555;}.pr3R{padding:5px 9px;}
+.pcbg{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-bottom:6px;}
+.pcbi{display:flex;align-items:center;gap:4px;font-size:11px;}
+.pcb{width:11px;height:11px;border:1px solid #333;display:inline-flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;}
+.pcb.ck{background:#1a3a8f;color:#fff;}
+.psevlbl{font-size:11px;font-weight:700;margin:4px 0 3px;}
+.psevi{display:flex;align-items:center;gap:5px;font-size:11px;margin-bottom:2px;}
+.pr4{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+.pr4c{padding:6px 9px;border-right:1px solid #555;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:200px;}
+.pr4c:last-child{border-right:none;}
+.pimlbl{font-size:36px;font-weight:900;color:#1a3a8f;font-style:italic;display:block;margin-bottom:5px;}
+.pimph{border:1px solid #bbb;width:100%;flex:1;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;background:#f9f9f9;min-height:152px;}
+.pimact{max-width:100%;max-height:168px;object-fit:contain;display:block;}
+.pavr{display:flex;align-items:center;gap:7px;padding:5px 9px;border-bottom:1px solid #bbb;font-size:12px;}
+.pjpr{padding:4px 9px;border-bottom:1px solid #ccc;background:#f3e8ff;font-size:11px;}
+.pext{padding:4px 9px;border-bottom:1px solid #ccc;background:#fffde7;font-size:11px;}
+.plog{padding:4px 9px;border-bottom:1px solid #ccc;background:#fff3e0;font-size:10px;}
+.psgr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+.psgc{padding:8px 9px;text-align:center;border-right:1px solid #555;min-height:85px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.psgc:last-child{border-right:none;}
+.psgtx{font-size:22px;font-style:italic;font-weight:700;color:#1a3a8f;letter-spacing:2px;display:block;margin-bottom:3px;}
+.psgimg{max-height:52px;max-width:90%;object-fit:contain;display:block;margin:0 auto 3px;}
+.psgdt{font-size:10px;color:#555;margin-bottom:3px;}
+.psgln{border-top:1px solid #333;padding-top:3px;font-size:11px;font-weight:700;width:100%;text-align:center;}
+.pft{display:flex;justify-content:space-between;padding:3px 9px;background:#ebebeb;font-size:10px;color:#555;}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="ti">
+    <div class="logo">AAM</div>
+    <div><div class="atitle">RSS : Risk Safety Suggestion</div><div class="asub">ระบบจัดการข้อเสนอแนะความปลอดภัย</div></div>
+    <div id="login-bar" style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+      <button onclick="openLoginModal()" style="padding:4px 12px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Sarabun',sans-serif;">🔐 เข้าสู่ระบบ</button>
+    </div>
+    <div id="sw" onclick="openFbModal()" style="cursor:pointer">
+      <span class="dot"></span><span id="sl">กำลังเชื่อมต่อ...</span><span style="font-size:10px;opacity:.7;margin-left:3px">⚙️</span>
+    </div>
+  </div>
+</div>
+<div id="fbb">
+  <div id="fbb-inner">
+    <span id="fbb-icon">⚠️</span>
+    <span id="fbb-txt" style="font-size:12px;font-weight:600;color:#92400e">ยังไม่ได้เชื่อมต่อ Firebase</span>
+    <button onclick="openFbModal()" style="padding:3px 10px;background:#fff;border:1px solid #fed7aa;border-radius:6px;cursor:pointer;font-size:11px;font-family:'Sarabun',sans-serif;color:#92400e;font-weight:600">⚙️ ตั้งค่า</button>
+  </div>
+</div>
+<div id="tabbar">
+  <div id="tbi">
+    <button class="tb tb-home on" onclick="sw('home')">🏠 หน้าหลัก</button>
+    <button class="tb tb-all" onclick="sw('all')">📋 ข้อมูลรวม</button>
+    <button class="tb tb-jp" onclick="sw('jp')">🦺 จป.วิชาชีพ <span class="pw-lock">🔒</span></button>
+    <button class="tb tb-kp" onclick="sw('kp')">🏛️ ประธาน คปอ. <span class="pw-lock">🔒</span></button>
+    <button class="tb tb-sv" onclick="sw('sv')">👔 หัวหน้างาน</button>
+    <button class="tb tb-db" onclick="sw('db')">📊 Dashboard</button>
+  </div>
+</div>
+<div id="main">
+
+<!-- HOME -->
+<div id="pn-home" class="pn on">
+  <div class="land-hero">
+    <div style="font-size:52px;margin-bottom:12px">🦺</div>
+    <h1>RSS : Risk Safety Suggestion</h1>
+    <p>ระบบรับข้อเสนอแนะด้านความปลอดภัย — AAM<br>พบเห็นความเสี่ยง? แจ้งได้ทันที!</p>
+    <button class="land-btn" onclick="sw('em')"><span style="font-size:22px">📝</span>แจ้งข้อเสนอแนะ</button>
+  </div>
+  <div class="land-steps">
+    <div class="land-step"><div class="land-step-icon">📝</div><div class="land-step-title">1. กรอกข้อมูล</div><div class="land-step-desc">ระบุงาน พื้นที่ ประเภทอันตราย ข้อเสนอแนะ พร้อมแนบรูปภาพ</div></div>
+    <div class="land-step"><div class="land-step-icon">🔍</div><div class="land-step-title">2. ตรวจสอบ</div><div class="land-step-desc">จป.วิชาชีพตรวจสอบ → ประธาน คปอ. พิจารณาอนุมัติ</div></div>
+    <div class="land-step"><div class="land-step-icon">✅</div><div class="land-step-title">3. ดำเนินการ</div><div class="land-step-desc">หัวหน้างานรับผิดชอบแก้ไขและบันทึกผล</div></div>
+  </div>
+</div>
+
+<!-- EMPLOYEE FORM -->
+<div id="pn-em" class="pn">
+  <div style="max-width:820px;margin:0 auto">
+    <div id="t-em" class="tbar tok">✅ ส่งแบบฟอร์ม RSS สำเร็จ! ขอบคุณสำหรับข้อเสนอแนะ</div>
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;color:#059669;border-bottom:2px solid var(--border);padding-bottom:10px;margin-bottom:14px">📝 แบบฟอร์ม RSS : Risk Safety Suggestion</div>
+      <div class="g4">
+        <div><span class="lb">ชื่อ-นามสกุล *</span><input id="fn" type="text" oninput="this.style.border=''" placeholder="ชื่อ-นามสกุล"/></div>
+        <div><span class="lb">รหัสพนักงาน *</span><input id="fe" type="text" oninput="this.style.border=''" placeholder="รหัส"/></div>
+        <div>
+          <span class="lb">แผนก *</span>
+          <select id="fd" oninput="this.style.border=''" onchange="toggleOther('fd','fd-other')">
+            <option value="">-- เลือกแผนก --</option>
+            <option>QC</option><option>QE/NM</option><option>Fab B</option><option>Fab C</option>
+            <option>Assy</option><option>Calotte 1</option><option>Calotte 2</option><option>Calotte 3</option><option>Calotte 4</option>
+            <option>Mold</option><option>Single</option><option>NV</option><option>Sun visor</option>
+            <option>DS</option><option>Planning</option><option>MN</option><option>Facility</option>
+            <option>PE/RD</option><option>HR&amp;GA</option><option>Safety</option><option>PS</option>
+            <option>MK</option><option>จัดซื้อ</option><option>บัญชี/การเงิน</option><option>อื่นๆ</option>
+          </select>
+          <input id="fd-other" type="text" placeholder="ระบุแผนก..." style="display:none;margin-top:6px"/>
+        </div>
+        <div><span class="lb">วันที่</span><input id="fdt" type="date"/></div>
+      </div>
+      <div class="g2">
+        <div>
+          <span class="lb" style="color:#1d4ed8;font-weight:700;text-decoration:underline">1. พื้นที่ปฏิบัติงาน *</span>
+          <select id="fs" oninput="this.style.border=''" onchange="toggleOther('fs','fs-other')">
+            <option value="">-- เลือกพื้นที่ --</option>
+            <option>MN</option><option>RD/PE</option><option>IT</option>
+            <option>Calotte 1</option><option>Calotte 2</option><option>Calotte 3</option><option>Calotte 4</option>
+            <option>NV</option><option>Single</option><option>Sun visor</option><option>Mold</option>
+            <option>QC</option><option>QE/NM</option><option>Fab B</option><option>Fab C</option><option>Assy</option>
+            <option>DS (Export)</option><option>DS (Domestic)</option>
+            <option>Indoor (โรงอาหาร,ห้องน้ำ)</option>
+            <option>Outdoor (รอบนอกโรงงาน,ป้อม รปภ., ลานจอดรถ)</option>
+            <option>Office</option><option>Office Room (ห้องประชุม)</option><option>อื่นๆ</option>
+          </select>
+          <input id="fs-other" type="text" placeholder="ระบุพื้นที่..." style="display:none;margin-top:6px"/>
+        </div>
+        <div><span class="lb" style="color:#1d4ed8;font-weight:700;text-decoration:underline">2. เครื่องจักร/อุปกรณ์ที่ทำให้เกิดอันตราย</span><input id="fq" type="text" oninput="this.style.border=''" placeholder="ระบุเครื่องจักร..."/></div>
+      </div>
+      <div style="margin-bottom:14px">
+        <span class="lb" style="color:#1d4ed8;font-weight:700;text-decoration:underline;margin-bottom:8px;display:block">3. ประเภทอันตราย (stop 6 type)</span>
+        <div class="cg">
+          <label class="ci" onclick="tck(this,'d1')"><input type="checkbox" id="d1" value="อันตรายจากเครื่องจักร"><span>1. อันตรายจากเครื่องจักร</span></label>
+          <label class="ci" onclick="tck(this,'d4')"><input type="checkbox" id="d4" value="อันตรายจากการตกจากที่สูง"><span>4. อันตรายจากการตกจากที่สูง</span></label>
+          <label class="ci" onclick="tck(this,'d2')"><input type="checkbox" id="d2" value="อันตรายจากวัตถุหนักตกใส่"><span>2. อันตรายจากวัตถุหนักตกใส่</span></label>
+          <label class="ci" onclick="tck(this,'d5')"><input type="checkbox" id="d5" value="อันตรายจากกระแสไฟฟ้า"><span>5. อันตรายจากกระแสไฟฟ้า</span></label>
+          <label class="ci" onclick="tck(this,'d3')"><input type="checkbox" id="d3" value="อันตรายจากยานพาหนะ"><span>3. อันตรายจากยานพาหนะ</span></label>
+          <label class="ci" onclick="tck(this,'d6')"><input type="checkbox" id="d6" value="อื่นๆ (ไฟไหม้ ของมีคม วัตถุร้อน)"><span>6. อื่นๆ (ไฟไหม้ ของมีคม วัตถุร้อน)</span></label>
+        </div>
+        <div style="margin-top:8px">
+          <span class="lb" style="font-weight:700">ระดับความรุนแรง</span>
+          <label class="ri" onclick="psv(this,'A')"><input type="radio" name="ev" value="A"><span class="rlv" style="color:#dc2626">ระดับ A :</span><span class="rds">ตาย พิการ หรือสูญเสียอวัยวะ</span></label>
+          <label class="ri" onclick="psv(this,'B')"><input type="radio" name="ev" value="B"><span class="rlv" style="color:#d97706">ระดับ B :</span><span class="rds">บาดเจ็บ หรือหยุดการผลิต</span></label>
+          <label class="ri" onclick="psv(this,'C')"><input type="radio" name="ev" value="C"><span class="rlv" style="color:#ca8a04">ระดับ C :</span><span class="rds">บาดเจ็บเล็กน้อย (ไม่หยุดงาน)</span></label>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <span class="lb" style="color:#1d4ed8;font-weight:700;text-decoration:underline">4. ข้อเสนอแนะ เพื่อปรับปรุง</span>
+        <textarea id="fg" rows="4" placeholder="ระบุข้อเสนอแนะ..."></textarea>
+      </div>
+      <div style="margin-bottom:16px;">
+        <span class="lb" style="font-weight:700;color:#1a3a8f;">📷 รูปภาพก่อนแก้ไข (ถ้ามี)</span>
+        <div class="ib" onclick="document.getElementById('ib').click()" style="max-width:420px;">
+          <div id="ibp"><div style="font-size:28px;">📷</div><div style="font-size:11px;color:var(--dim);margin-top:3px;">คลิกเพื่ออัปโหลด</div></div>
+          <input id="ib" type="file" accept="image/*" style="display:none" onchange="lim('b',this)"/>
+        </div>
+        <input id="ia" type="file" accept="image/*" style="display:none"/>
+        <div id="iap" style="display:none;"></div>
+      </div>
+      <button class="bsub" id="bsub" onclick="sub()">📤 ส่งแบบฟอร์ม RSS</button>
+    </div>
+  </div>
+</div>
+
+<!-- JP -->
+<div id="pn-jp" class="pn">
+  <div class="rh" style="border-left:4px solid #7c3aed">
+    <h2 style="color:#7c3aed;font-size:15px;margin-bottom:3px">🦺 จป.วิชาชีพ — ตรวจสอบแบบฟอร์ม RSS</h2>
+    <p style="color:var(--muted);font-size:12px">ตรวจสอบและส่งให้ประธาน คปอ. พิจารณา</p>
+  </div>
+
+  <!-- ── ลบข้อมูลตามปี (Master / จป. เท่านั้น) ── -->
+  <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div style="flex:1;min-width:180px;">
+      <div style="font-size:13px;font-weight:800;color:#dc2626;margin-bottom:2px;">🗑️ ลบข้อมูลตามปี</div>
+      <div style="font-size:11px;color:#ef4444;">เฉพาะ Master / จป. — ลบข้อมูลทั้งหมดของปีที่เลือก (ไม่สามารถย้อนกลับได้)</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <select id="del-year-sel" onchange="updateDelYearCount()" style="padding:7px 12px;border:1.5px solid #fca5a5;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;background:#fff;color:#1e293b;cursor:pointer;"></select>
+      <button onclick="bulkDelYear()" style="padding:7px 18px;background:#dc2626;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">🗑️ ลบปีที่เลือก</button>
+    </div>
+    <div id="del-year-count" style="font-size:12px;color:#dc2626;font-weight:600;width:100%;"></div>
+  </div>
+  <div class="tw" style="margin-bottom:12px">
+    <table><thead><tr>
+      <th style="color:#7c3aed">รหัส</th><th style="color:#7c3aed">ชื่อ</th><th style="color:#7c3aed">แผนก</th>
+      <th style="color:#7c3aed">วันที่</th><th style="color:#7c3aed">ระดับ</th>
+      <th style="color:#7c3aed">ประเภทอันตราย</th>
+      <th style="color:#7c3aed">สถานะ</th>
+      <th style="color:#f59e0b;font-weight:800;">⚡ สถานะล่าสุด</th>
+      <th style="color:#7c3aed">จัดการ</th>
+    </tr></thead><tbody id="jp-tb"></tbody></table>
+  </div>
+  <div id="jp-ap" class="ap" style="display:none">
+    <h3 id="jp-apt" style="color:#7c3aed;font-size:14px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)"></h3>
+    <div class="ain" id="jp-ai"></div>
+    <div class="sbox" style="background:#f5f3ff;border-color:#c4b5fd">
+      <div style="font-weight:700;color:#7c3aed;font-size:13px;margin-bottom:10px">📋 บันทึก จป.วิชาชีพ</div>
+
+      <!-- แก้ไขประเภทอันตราย -->
+      <div style="margin-bottom:14px;background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #c4b5fd;">
+        <div style="font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:10px;">⚠️ แก้ไขประเภทอันตราย (ถ้าจำเป็น)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d1" value="อันตรายจากเครื่องจักร" style="accent-color:#7c3aed;width:14px;height:14px;"> อันตรายจากเครื่องจักร
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d2" value="อันตรายจากวัตถุหนักตกใส่" style="accent-color:#7c3aed;width:14px;height:14px;"> อันตรายจากวัตถุหนักตกใส่
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d3" value="อันตรายจากยานพาหนะ" style="accent-color:#7c3aed;width:14px;height:14px;"> อันตรายจากยานพาหนะ
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d4" value="อันตรายจากการตกจากที่สูง" style="accent-color:#7c3aed;width:14px;height:14px;"> อันตรายจากการตกจากที่สูง
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d5" value="อันตรายจากกระแสไฟฟ้า" style="accent-color:#7c3aed;width:14px;height:14px;"> อันตรายจากกระแสไฟฟ้า
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px;background:#f5f3ff;">
+            <input type="checkbox" id="jp-d6" value="อื่นๆ (ไฟไหม้ ของมีคม วัตถุร้อน)" style="accent-color:#7c3aed;width:14px;height:14px;"> อื่นๆ (ไฟไหม้ ของมีคม วัตถุร้อน)
+          </label>
+        </div>
+      </div>
+
+      <!-- แก้ไขระดับอันตราย -->
+      <div style="margin-bottom:14px;background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #c4b5fd;">
+        <div style="font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:10px;">🎯 แก้ไขระดับอันตราย (ถ้าจำเป็น)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;">
+            <input type="radio" name="jp-sev" value="A" style="accent-color:#dc2626;"> <span style="color:#dc2626;font-weight:700;">ระดับ A</span> <span style="color:#64748b;">— ตาย พิการ หรือสูญเสียวัยวะ</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;">
+            <input type="radio" name="jp-sev" value="B" style="accent-color:#d97706;"> <span style="color:#d97706;font-weight:700;">ระดับ B</span> <span style="color:#64748b;">— บาดเจ็บ หรือหยุดการผลิต</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:8px;background:#fefce8;border:1px solid #fde68a;">
+            <input type="radio" name="jp-sev" value="C" style="accent-color:#ca8a04;"> <span style="color:#ca8a04;font-weight:700;">ระดับ C</span> <span style="color:#64748b;">— บาดเจ็บเล็กน้อย (ไม่หยุดงาน)</span>
+          </label>
+        </div>
+      </div>
+
+      <span class="lb">ความคิดเห็น</span>
+      <textarea id="jp-cmt" rows="3" placeholder="ระบุความเห็น..." style="margin-bottom:12px;border-color:#c4b5fd"></textarea>
+      <div style="margin-bottom:12px">
+        <span class="lb" style="color:#7c3aed;font-weight:700">✍️ ลายเซ็น จป.วิชาชีพ</span>
+        <div class="sig-wrap" style="border-color:#c4b5fd">
+          <div class="sig-tabs">
+            <button class="sig-tab on" onclick="swTab('jp','type')">⌨️ พิมพ์ชื่อ</button>
+            <button class="sig-tab" onclick="swTab('jp','draw')">✏️ วาดลายเซ็น</button>
+          </div>
+          <div class="sig-panel on" id="jp-panel-type">
+            <input class="sig-type-inp" id="jp-sig-txt" placeholder="พิมพ์ชื่อ-นามสกุล..." oninput="updPre('jp')"/>
+            <div class="sig-preview" id="jp-sig-pre"></div>
+          </div>
+          <div class="sig-panel" id="jp-panel-draw">
+            <canvas id="jp-sig-cv" width="580" height="90" style="background:#fefcff;border:1px solid #e0e7ff;border-radius:6px;display:block;width:100%;cursor:crosshair;touch-action:none;"></canvas>
+            <button class="sigclear" onclick="clCv('jp-sig-cv')">ล้างลายเซ็น</button>
+          </div>
+        </div>
+        <div style="font-size:10px;color:var(--dim);margin-top:3px">เลือกพิมพ์ชื่อ หรือวาดลายเซ็น</div>
+      </div>
+      <div class="abt">
+        <button style="background:#7c3aed;color:#fff" onclick="jpDo('jp_ok')">✅ ผ่านการตรวจสอบ → ส่ง คปอ.</button>
+        <button style="background:#dc2626;color:#fff" onclick="jpDo('jp_back')">↩️ ส่งกลับแก้ไข</button>
+        <button style="background:#e2e8f0;color:#475569" onclick="clap('jp-ap')">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPAO -->
+<div id="pn-kp" class="pn">
+  <div class="rh" style="border-left:4px solid #0891b2">
+    <h2 style="color:#0891b2;font-size:15px;margin-bottom:3px">🏛️ ประธาน คปอ. — พิจารณาอนุมัติ</h2>
+    <p style="color:var(--muted);font-size:12px">พิจารณา RSS ที่ผ่านจป.แล้ว และลงนาม</p>
+  </div>
+  <div class="tw" style="margin-bottom:12px">
+    <table><thead><tr>
+      <th style="color:#0891b2">รหัส</th><th style="color:#0891b2">ชื่อ</th><th style="color:#0891b2">แผนก</th>
+      <th style="color:#0891b2">วันที่</th><th style="color:#0891b2">ระดับ</th><th style="color:#0891b2">ความเห็น จป.</th>
+      <th style="color:#0891b2">สถานะ</th>
+      <th style="color:#f59e0b;font-weight:800;">⚡ สถานะล่าสุด</th>
+      <th style="color:#0891b2">จัดการ</th>
+    </tr></thead><tbody id="kp-tb"></tbody></table>
+  </div>
+  <div id="kp-ap" class="ap" style="display:none">
+    <h3 id="kp-apt" style="color:#0891b2;font-size:14px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)"></h3>
+    <div class="ain" id="kp-ai"></div>
+    <div class="sbox" style="background:#ecfeff;border-color:#a5f3fc">
+      <div style="font-weight:700;color:#0891b2;font-size:13px;margin-bottom:10px">🏛️ พิจารณาอนุมัติ</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;font-size:12px;font-weight:600">
+          <input type="radio" name="kpt" value="rss" style="accent-color:#059669"> อนุมัติ RSS + ปรับปรุง
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;font-size:12px;font-weight:600">
+          <input type="radio" name="kpt" value="comment"> อนุมัติ Comment
+        </label>
+      </div>
+      <span class="lb">ความคิดเห็น</span>
+      <textarea id="kp-cmt" rows="3" placeholder="ระบุความเห็น..." style="margin-bottom:12px;border-color:#a5f3fc"></textarea>
+      <div style="margin-bottom:12px">
+        <span class="lb" style="color:#0891b2;font-weight:700">✍️ ลายเซ็น ประธาน คปอ./ประธานกิจกรรม RSS</span>
+        <div class="sig-wrap" style="border-color:#a5f3fc">
+          <div class="sig-tabs">
+            <button class="sig-tab on" onclick="swTab('kp','type')">⌨️ พิมพ์ชื่อ</button>
+            <button class="sig-tab" onclick="swTab('kp','draw')">✏️ วาดลายเซ็น</button>
+          </div>
+          <div class="sig-panel on" id="kp-panel-type">
+            <input class="sig-type-inp" id="kp-sig-txt" placeholder="พิมพ์ชื่อ-นามสกุล..." oninput="updPre('kp')"/>
+            <div class="sig-preview" id="kp-sig-pre"></div>
+          </div>
+          <div class="sig-panel" id="kp-panel-draw">
+            <canvas id="kp-sig-cv" width="580" height="90" style="background:#fefcff;border:1px solid #e0e7ff;border-radius:6px;display:block;width:100%;cursor:crosshair;touch-action:none;"></canvas>
+            <button class="sigclear" onclick="clCv('kp-sig-cv')">ล้างลายเซ็น</button>
+          </div>
+        </div>
+      </div>
+      <div class="abt">
+        <button style="background:#059669;color:#fff" onclick="kpDo('approved')">✅ อนุมัติ</button>
+        <button style="background:#dc2626;color:#fff" onclick="kpDo('rejected')">❌ ไม่อนุมัติ</button>
+        <button style="background:#e2e8f0;color:#475569" onclick="clap('kp-ap')">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPERVISOR -->
+<div id="pn-sv" class="pn">
+  <div class="rh" style="border-left:4px solid #ea580c">
+    <h2 style="color:#ea580c;font-size:15px;margin-bottom:3px">👔 หัวหน้างาน/เจ้าของพื้นที่ — ดำเนินการแก้ไข</h2>
+    <p style="color:var(--muted);font-size:12px">รับ RSS ที่อนุมัติแล้ว ดำเนินการแก้ไข และอัปโหลดรูปหลังแก้ไข</p>
+  </div>
+
+  <!-- ── แถบค้นหา ── -->
+  <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+    <span style="font-size:13px;font-weight:700;color:#9a3412;white-space:nowrap;">🔍 ค้นหา</span>
+    <input id="sv-search-dept" type="text" placeholder="แผนก..." oninput="renderSV()"
+      style="padding:7px 12px;border:1.5px solid #fed7aa;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;width:140px;"/>
+    <input id="sv-search-name" type="text" placeholder="ชื่อ/รหัสพนักงาน..." oninput="renderSV()"
+      style="padding:7px 12px;border:1.5px solid #fed7aa;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;width:180px;"/>
+    <select id="sv-search-status" onchange="renderSV()"
+      style="padding:7px 12px;border:1.5px solid #fed7aa;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;background:#fff;">
+      <option value="">สถานะทั้งหมด</option>
+      <option value="approved">✅ คปอ.อนุมัติแล้ว</option>
+      <option value="sv_accept">📥 หัวหน้ารับเรื่องแล้ว</option>
+      <option value="in_progress">⚒️ กำลังดำเนินการ</option>
+      <option value="done">🏆 เสร็จสิ้น</option>
+    </select>
+    <button onclick="svClearSearch()" style="padding:7px 14px;background:#fff;border:1.5px solid #fed7aa;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;color:#9a3412;">🗑️ ล้าง</button>
+    <span id="sv-result-count" style="font-size:12px;color:#9a3412;font-weight:600;"></span>
+  </div>
+
+  <div class="tw" style="margin-bottom:12px">
+    <table><thead><tr>
+      <th style="color:#ea580c">รหัส</th><th style="color:#ea580c">ชื่อ</th><th style="color:#ea580c">แผนก</th>
+      <th style="color:#ea580c">หัวหน้ารับเรื่อง</th><th style="color:#ea580c">ผู้รับผิดชอบ</th>
+      <th style="color:#ea580c">กำหนดเสร็จ</th><th style="color:#ea580c">ระดับ</th>
+      <th style="color:#ea580c">สถานะ</th>
+      <th style="color:#f59e0b;font-weight:800;">⚡ สถานะล่าสุด</th>
+      <th style="color:#ea580c">จัดการ</th>
+    </tr></thead><tbody id="sv-tb"></tbody></table>
+  </div>
+  <div id="sv-ap" class="ap" style="display:none">
+    <h3 id="sv-apt" style="color:#ea580c;font-size:14px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)"></h3>
+    <div class="ain" id="sv-ai"></div>
+    <div id="sv-kpi" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:12px;margin-bottom:12px;font-size:13px"></div>
+    <div class="sbox" style="background:#fff7ed;border-color:#fed7aa">
+      <div style="font-weight:700;color:#9a3412;font-size:13px;margin-bottom:12px">✏️ อัปเดตการดำเนินการ</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px;">
+        <div><span class="lb">ผู้รับผิดชอบ</span><input id="sv-as" type="text" placeholder="ชื่อผู้รับผิดชอบ"/></div>
+        <div><span class="lb" style="color:#0891b2;font-weight:700;">📥 วันที่รับเรื่อง <span style="font-size:10px;background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:8px;font-weight:600;">อัตโนมัติจาก คปอ.</span></span><input id="sv-recv" type="date" style="border-color:#7dd3fc;background:#f0f9ff;"/></div>
+        <div><span class="lb">กำหนดแล้วเสร็จ</span><input id="sv-dl" type="date"/></div>
+        <div><span class="lb">วันที่เสร็จจริง</span><input id="sv-dn" type="date"/></div>
+      </div>
+      <div style="margin-bottom:10px"><span class="lb">วิธีการแก้ไข</span><textarea id="sv-dt" rows="3" placeholder="อธิบายสิ่งที่แก้ไข..."></textarea></div>
+      <div class="g2" style="margin-bottom:10px">
+        <div>
+          <span class="lb" style="color:#ea580c;font-weight:700">รูปภาพหลังแก้ไข</span>
+          <div id="sv-after-preview" style="display:none;margin-bottom:8px;border-radius:8px;overflow:hidden"></div>
+          <div class="ib" style="min-height:110px" onclick="document.getElementById('sv-if').click()">
+            <div id="sv-ip"><div style="font-size:24px">📷</div><div style="font-size:11px;color:var(--dim);margin-top:2px">อัปโหลดรูปหลังแก้ไข</div></div>
+            <input id="sv-if" type="file" accept="image/*" style="display:none" onchange="svli(this)"/>
+          </div>
+        </div>
+        <div><span class="lb">หมายเหตุ</span><textarea id="sv-nt" rows="4" placeholder="หมายเหตุ..."></textarea></div>
+      </div>
+      <div class="abt">
+        <button style="background:#1d4ed8;color:#fff" onclick="svSv('in_progress')">⚒️ บันทึก — กำลังดำเนินการ</button>
+        <button style="background:#059669;color:#fff" onclick="svSv('done')">🏆 ดำเนินการเสร็จสิ้น</button>
+        <button style="background:#e2e8f0;color:#475569" onclick="clap('sv-ap')">ยกเลิก</button>
+      </div>
+      <div id="sv-log" style="display:none;margin-top:12px">
+        <div style="font-size:12px;font-weight:700;color:#9a3412;margin-bottom:6px">📋 ประวัติการดำเนินการ</div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:7px;overflow:hidden" id="sv-logit"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ข้อมูลรวม (ทุกคนเข้าได้) -->
+<div id="pn-all" class="pn">
+  <!-- Header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <div style="font-size:20px;font-weight:900;color:#1e293b;">📋 ข้อมูลรวม RSS</div>
+      <div id="all-sub" style="font-size:12px;color:#64748b;margin-top:2px;">ดูสถานะและรายละเอียด RSS ทั้งหมด</div>
+    </div>
+  </div>
+
+  <!-- Search Box -->
+  <div style="background:#fff;border-radius:16px;border:1px solid var(--border);padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh);">
+    <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:10px;">🔍 ค้นหา</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:600;display:block;margin-bottom:3px;">ชื่อ / รหัสพนักงาน</label>
+        <input id="all-search" type="text" placeholder="เช่น ธิชากร หรือ 600829"
+          style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;"
+          oninput="renderAll()"/>
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:600;display:block;margin-bottom:3px;">แผนก</label>
+        <input id="all-search-dept" type="text" placeholder="เช่น Safety, QC"
+          style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;"
+          oninput="renderAll()"/>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:600;display:block;margin-bottom:3px;">พื้นที่</label>
+        <input id="all-search-area" type="text" placeholder="เช่น MN, QC, Office"
+          style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;"
+          oninput="renderAll()"/>
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:600;display:block;margin-bottom:3px;">ระดับอันตราย</label>
+        <select id="all-search-sev"
+          style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;background:#fff;"
+          onchange="renderAll()">
+          <option value="">ทั้งหมด</option>
+          <option value="A">ระดับ A (รุนแรง)</option>
+          <option value="B">ระดับ B (ปานกลาง)</option>
+          <option value="C">ระดับ C (น้อย)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;gap:8px;">
+      <button onclick="clearAllSearch()" class="btn b-gray">🗑️ ล้างการค้นหา</button>
+      <button onclick="printAllResults()" class="btn b-green">🖨️ พิมพ์รายการที่กรอง</button>
+    </div>
+  </div>
+
+  <!-- KPI cards -->
+  <div id="all-scs" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;"></div>
+
+  <!-- Filter buttons -->
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px;background:#fff;border-radius:12px;padding:10px 14px;border:1px solid var(--border);">
+    <span style="font-size:12px;font-weight:700;color:var(--muted);">สถานะ:</span>
+    <button class="fb" id="af-all"         onclick="setAllFlt('all')">ทั้งหมด</button>
+    <button class="fb" id="af-pending"     onclick="setAllFlt('pending')">⏳ รอ จป.วิชาชีพวิชาชีพ</button>
+    <button class="fb" id="af-jp_back"     onclick="setAllFlt('jp_back')">↩️ ส่งกลับแก้ไข</button>
+    <button class="fb" id="af-jp_ok"       onclick="setAllFlt('jp_ok')">🔍 รอ คปอ.อนุมัติ</button>
+    <button class="fb" id="af-rejected"    onclick="setAllFlt('rejected')">❌ ไม่อนุมัติ</button>
+    <button class="fb" id="af-approved"    onclick="setAllFlt('approved')">✅ คปอ.อนุมัติแล้ว</button>
+    <button class="fb" id="af-sv_accept"   onclick="setAllFlt('sv_accept')">📥 หัวหน้ารับเรื่องแล้ว</button>
+    <button class="fb" id="af-in_progress" onclick="setAllFlt('in_progress')">⚒️ กำลังดำเนินการ</button>
+    <button class="fb" id="af-done"        onclick="setAllFlt('done')">🏆 เสร็จสิ้น</button>
+  </div>
+
+  <!-- Results count -->
+  <div id="all-count" style="font-size:12px;color:#64748b;margin-bottom:8px;font-weight:600;"></div>
+
+  <!-- Table -->
+  <div style="background:#fff;border-radius:16px;border:1px solid var(--border);box-shadow:var(--sh);overflow:hidden;">
+    <div style="overflow:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead><tr>
+          <th style="color:#1d4ed8">#</th>
+          <th style="color:#1d4ed8">รหัส</th>
+          <th style="color:#1d4ed8">ชื่อ-นามสกุล</th>
+          <th style="color:#1d4ed8">แผนก</th>
+          <th style="color:#1d4ed8">พื้นที่</th>
+          <th style="color:#1d4ed8">วันที่</th>
+          <th style="color:#1d4ed8">ระดับ</th>
+          <th style="color:#1d4ed8">สถานะ</th>
+          <th style="color:#f59e0b;font-weight:800;">⚡ สถานะล่าสุด</th>
+          <th style="color:#059669">ดู PDF</th>
+        </tr></thead>
+        <tbody id="all-tb"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="pn-db" class="pn" style="background:linear-gradient(160deg,#eef2ff 0%,#f0f9ff 50%,#f0fdf4 100%);padding:0;margin:0;border-radius:0;box-shadow:none;min-height:100vh;">
+
+  <!-- ════ HEADER ════ -->
+  <div style="background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);padding:16px 28px;box-shadow:0 4px 20px rgba(0,0,0,.2);">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,#f093fb,#f5576c);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 14px rgba(240,93,251,.4);">📊</div>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#fff;letter-spacing:-.5px;">Dashboard ภาพรวม RSS · AAM</div>
+          <div style="font-size:11px;color:#a5c8e8;margin-top:1px;" id="db-year-label">ติดตามสถานะ</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="db-tab-area" onclick="dbSetView('area')" style="padding:7px 16px;border-radius:20px;border:none;background:rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700;font-family:'Sarabun',sans-serif;cursor:pointer;">📍 พื้นที่</button>
+        <button id="db-tab-dept" onclick="dbSetView('dept')" style="padding:7px 16px;border-radius:20px;border:none;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);font-size:12px;font-weight:700;font-family:'Sarabun',sans-serif;cursor:pointer;">🏢 แผนก</button>
+        <button onclick="renderDB()" style="padding:7px 12px;border-radius:20px;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;">🔄</button>
+      </div>
+    </div>
+  </div>
+  <!-- KPI 4 การ์ด (แยกออกมาจาก header) -->
+  <div style="padding:16px 22px 0;">
+    <div id="db-kpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;"></div>
+  </div>
+
+  <div style="padding:20px 22px;display:flex;flex-direction:column;gap:16px;">
+
+    <!-- ════ ROW 1: Donut + Monthly + Danger (3 cols) ════ -->
+    <div style="display:grid;grid-template-columns:220px 1fr 1fr;gap:14px;">
+
+      <!-- Severity Donut -->
+      <div style="background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:12px;align-self:flex-start;">🎯 ระดับอันตราย</div>
+        <div style="position:relative;width:140px;height:140px;">
+          <canvas id="ch-sev"></canvas>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+            <div id="ch-sev-total" style="font-size:28px;font-weight:900;color:#0f172a;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.15);">0</div>
+            <div style="font-size:10px;color:#94a3b8;font-weight:600;">รายการ</div>
+          </div>
+        </div>
+        <div id="ch-sev-legend" style="margin-top:12px;display:flex;flex-direction:column;gap:7px;width:100%;"></div>
+      </div>
+
+      <!-- Monthly Bar -->
+      <div style="background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);">
+        <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:12px;">📅 RSS รายเดือน</div>
+        <canvas id="ch-month" style="max-height:160px;"></canvas>
+      </div>
+
+      <!-- Danger Bar Chart -->
+      <div style="background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);">
+        <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:12px;">⚠️ ประเภทอันตราย</div>
+        <div id="db-danger-bars" style="display:none;"></div>
+        <canvas id="ch-danger" style="max-height:160px;"></canvas>
+      </div>
+    </div>
+
+    <!-- ════ สถานะการดำเนินการ แถวเดียว ════ -->
+    <div style="background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 2px 12px rgba(0,0,0,.06);">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:12px;">📊 สถานะการดำเนินการ</div>
+      <div id="db-approval-cards" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;"></div>
+    </div>
+
+    <!-- ════ ROW 3: ตารางแยกพื้นที่/แผนก ════ -->
+    <div style="background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 2px 12px rgba(0,0,0,.06);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div id="db-top5-title" style="font-size:12px;font-weight:800;color:#0f172a;">📍 RSS แยกตามพื้นที่ 5ส.</div>
+      </div>
+      <div id="db-grp-title" style="font-size:10px;color:#94a3b8;font-weight:600;margin-bottom:10px;">📋 ตารางติดตามรายละเอียด</div>
+      <div style="overflow:auto;">
+        <table style="min-width:540px;width:100%;">
+          <thead><tr style="background:#f8fafc;">
+            <th id="db-grp-col" style="color:#0f172a;font-weight:800;text-align:left;padding:10px 14px;font-size:11px;border-bottom:2px solid #e2e8f0;">พื้นที่ 5ส.</th>
+            <th style="color:#1d4ed8;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">ทั้งหมด</th>
+            <th style="color:#059669;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">แก้ไขแล้ว</th>
+            <th style="color:#dc2626;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">คงเหลือ</th>
+            <th style="color:#dc2626;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">A</th>
+            <th style="color:#d97706;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">B</th>
+            <th style="color:#ca8a04;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">C</th>
+            <th style="color:#0f172a;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">% เสร็จ</th>
+            <th style="color:#0f172a;font-weight:800;text-align:center;padding:10px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">สถานะ</th>
+          </tr></thead>
+          <tbody id="db-grp-tb"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════ ROW 4: รายการล่าสุด ════ -->
+    <div style="background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 2px 12px rgba(0,0,0,.06);">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:12px;">🕐 รายการล่าสุด 5 รายการ</div>
+      <div style="overflow:auto;">
+        <table style="min-width:620px;width:100%;">
+          <thead><tr style="background:#f8fafc;">
+            <th style="color:#0f172a;font-weight:800;text-align:left;padding:9px 14px;font-size:11px;border-bottom:2px solid #e2e8f0;">ชื่อผู้แจ้ง</th>
+            <th style="color:#0f172a;font-weight:800;text-align:left;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">แผนก</th>
+            <th style="color:#0f172a;font-weight:800;text-align:left;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">พื้นที่ 5ส.</th>
+            <th style="color:#ea580c;font-weight:800;text-align:left;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">👔 ผู้รับผิดชอบ</th>
+            <th style="color:#0f172a;font-weight:800;text-align:center;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">ระดับ</th>
+            <th style="color:#0f172a;font-weight:800;text-align:center;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">สถานะ</th>
+            <th style="color:#7c3aed;font-weight:800;text-align:right;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">✅ คปอ.อนุมัติ</th>
+            <th style="color:#0891b2;font-weight:800;text-align:right;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">📥 รับเรื่อง</th>
+            <th style="color:#dc2626;font-weight:800;text-align:right;padding:9px 8px;font-size:11px;border-bottom:2px solid #e2e8f0;">📅 กำหนดเสร็จ</th>
+          </tr></thead>
+          <tbody id="db-recent-tb"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- hidden sv summary (ยังใช้ใน JS) -->
+    <div id="db-sv-summary" style="display:none;"></div>
+
+  </div>
+</div>
+</div>
+
+<!-- MODAL PDF -->
+<div id="movl">
+  <div id="mbox">
+    <div id="mhdr">
+      <span id="mt">📄 รายละเอียด RSS</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn b-green" onclick="doPrint()">🖨️ พิมพ์/PDF</button>
+        <button class="btn b-gray" onclick="clM()">✕ ปิด</button>
+      </div>
+    </div>
+    <div id="mb" style="padding:12px"></div>
+  </div>
+</div>
+
+<!-- EDIT IMAGE MODAL -->
+<div id="eimg-overlay" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:99990;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:20px;padding:0;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#0891b2,#0e7490);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#fff;">📷 แก้ไขรูปภาพ</div>
+        <div id="eimg-name" style="font-size:11px;color:#a5f3fc;margin-top:2px;"></div>
+      </div>
+      <button onclick="closeEditImg()" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:14px;">✕</button>
+    </div>
+    <div style="padding:20px;">
+      <!-- รูปก่อน -->
+      <div style="margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:700;color:#1d4ed8;margin-bottom:8px;">📷 รูปก่อนแก้ไข (Before)</div>
+        <div id="eimg-before-preview" style="margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="document.getElementById('eimg-before-file').click()"
+            style="padding:8px 16px;background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">
+            📤 เลือกรูปใหม่
+          </button>
+          <button onclick="clearEditImg('before')"
+            style="padding:8px 14px;background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">
+            🗑️ ลบรูป
+          </button>
+        </div>
+        <input id="eimg-before-file" type="file" accept="image/*" style="display:none;" onchange="previewEditImg('before',this)"/>
+      </div>
+      <!-- เส้นคั่น -->
+      <div style="border-top:1px solid #e2e8f0;margin-bottom:16px;"></div>
+      <!-- รูปหลัง -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:700;color:#7c3aed;margin-bottom:8px;">📷 รูปหลังแก้ไข (After)</div>
+        <div id="eimg-after-preview" style="margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="document.getElementById('eimg-after-file').click()"
+            style="padding:8px 16px;background:#f5f3ff;color:#7c3aed;border:1.5px solid #ddd6fe;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">
+            📤 เลือกรูปใหม่
+          </button>
+          <button onclick="clearEditImg('after')"
+            style="padding:8px 14px;background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">
+            🗑️ ลบรูป
+          </button>
+        </div>
+        <input id="eimg-after-file" type="file" accept="image/*" style="display:none;" onchange="previewEditImg('after',this)"/>
+      </div>
+      <!-- ปุ่ม -->
+      <div style="display:flex;gap:10px;">
+        <button onclick="saveEditImg()"
+          style="flex:1;padding:11px;background:#0891b2;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Sarabun',sans-serif;">
+          💾 บันทึกรูปใหม่
+        </button>
+        <button onclick="closeEditImg()"
+          style="padding:11px 20px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">
+          ยกเลิก
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE MODAL -->
+<div id="fb-modal" onclick="if(event.target===this){}">
+  <div id="fb-mbox">
+    <div style="background:linear-gradient(135deg,#f97316,#ea580c);padding:16px 20px;border-radius:18px 18px 0 0;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:17px;font-weight:900;color:#fff">🔥 ตั้งค่า Firebase Realtime Database</div>
+      <div style="font-size:11px;color:#fed7aa;margin-top:2px">ข้อมูล sync ทุกเครื่องแบบ Real-time</div></div>
+      <button onclick="closeFbModal()" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;font-family:'Sarabun',sans-serif">✕</button>
+    </div>
+    <div style="padding:18px">
+      <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:14px;margin-bottom:14px;font-size:12px;line-height:1.9;color:#555">
+        <div style="font-weight:700;font-size:13px;color:#9a3412;margin-bottom:10px">📋 ขั้นตอนตั้งค่า (ทำครั้งเดียว)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:#fff;border-radius:8px;padding:10px;border-left:4px solid #f97316">
+            <strong style="color:#ea580c">ขั้นที่ 1-2 ✅ (ทำแล้ว)</strong><br>สร้างโปรเจกต์ RSS-AAM<br>เปิด Realtime Database Test mode<br>แก้ Rules: ".read":true, ".write":true
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:10px;border-left:4px solid #3b82f6">
+            <strong style="color:#1d4ed8">ขั้นที่ 3 — Copy URL</strong><br>Realtime Database → Data<br>ดู URL บนสุด:<br><code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:11px;word-break:break-all">https://rss-aam-default-rtdb.firebaseio.com</code>
+          </div>
+        </div>
+        <div style="background:#e0f2fe;border-radius:8px;padding:10px;border-left:4px solid #0891b2;margin-top:10px">
+          <strong style="color:#0369a1">📷 รูปภาพข้ามเครื่อง:</strong> รูปภาพถูกบีบอัดและเก็บใน Firebase โดยอัตโนมัติ (แยก node ต่อ record) ทุกเครื่องจะเห็นรูปพร้อมกันหลัง sync ✅
+        </div>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px;margin-bottom:12px">
+        <div style="font-weight:700;font-size:13px;color:#14532d;margin-bottom:10px">🔗 ใส่ Firebase Database URL</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="fb-url-inp" type="text" placeholder="https://rss-aam-default-rtdb.firebaseio.com" style="flex:1;min-width:200px;padding:9px 12px;border:1.5px solid #86efac;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;outline:none"/>
+          <button onclick="setFB()" style="padding:9px 16px;background:#059669;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;font-family:'Sarabun',sans-serif;white-space:nowrap">🔥 เชื่อมต่อ</button>
+        </div>
+        <div id="fb-test-result" style="margin-top:7px;font-size:12px"></div>
+      </div>
+      <div style="background:#f8fafc;border-radius:10px;padding:12px;border:1px solid var(--border)">
+        <div style="font-weight:700;color:var(--muted);margin-bottom:5px;font-size:12px">สถานะปัจจุบัน</div>
+        <div id="fb-cur-url" style="font-size:12px;color:var(--muted)">ยังไม่ได้เชื่อมต่อ</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button id="fb-disconnect-btn" onclick="disconnectFBSecure()" style="padding:4px 12px;background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;font-size:12px;font-family:'Sarabun',sans-serif">🔌 ยกเลิก (Local)</button>
+          <button onclick="closeFbModal()" style="padding:4px 12px;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;border-radius:6px;cursor:pointer;font-size:12px;font-family:'Sarabun',sans-serif">✕ ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="pw-overlay">
+  <div id="pw-box">
+    <div id="pw-hdr">
+      <div id="pw-icon">🔐</div>
+      <div id="pw-title">เข้าสู่ระบบ RSS</div>
+      <div id="pw-sub">ใส่รหัสพนักงาน หรือ รหัสประจำบทบาท</div>
+    </div>
+    <div id="pw-body">
+      <div id="pw-step1">
+        <input id="pw-inp" type="password" placeholder="รหัสพนักงาน / รหัสประจำบทบาท" maxlength="30"
+          onkeydown="if(event.key==='Enter')pwCheck()"/>
+        <div style="font-size:11px;color:#94a3b8;text-align:center;margin-top:6px;line-height:1.6">
+          พนักงาน: ใส่รหัสพนักงาน<br>
+          จป./คปอ./หัวหน้า: ใส่รหัสประจำบทบาท
+        </div>
+        <div id="pw-err"></div>
+        <button id="pw-btn" onclick="pwCheck()">🔓 เข้าสู่ระบบ</button>
+        <button id="pw-cancel" onclick="pwCancel()">✕ ยกเลิก</button>
+      </div>
+      <div id="pw-step2" style="display:none">
+        <input id="pw-inp2" type="password" placeholder="ตั้งรหัสผ่านใหม่" maxlength="30"
+          onkeydown="if(event.key==='Enter')pwCheck2()"/>
+        <div id="pw-err2" style="font-size:12px;color:#dc2626;text-align:center;margin-top:6px;min-height:18px;font-weight:600"></div>
+        <button id="pw-btn" onclick="pwCheck2()">✅ ยืนยันรหัสผ่าน</button>
+        <button id="pw-cancel" onclick="pwCancel()">✕ ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SK='rss-v9',IMG_KEY='rss-img-v9';
+const DOPT=['อันตรายจากเครื่องจักร','อันตรายจากวัตถุหนักตกใส่','อันตรายจากยานพาหนะ','อันตรายจากการตกจากที่สูง','อันตรายจากกระแสไฟฟ้า','อื่นๆ (ไฟไหม้ ของมีคม วัตถุร้อน)'];
+const SCFG={
+  pending:    {l:'⏳ รอ จป.วิชาชีพ',          bg:'#fefce8',c:'#92400e', step:1},
+  jp_back:    {l:'↩️ จป.ส่งกลับแก้ไข',        bg:'#fee2e2',c:'#991b1b', step:2},
+  jp_ok:      {l:'🔍 รอ คปอ.อนุมัติ',         bg:'#ede9fe',c:'#5b21b6', step:3},
+  rejected:   {l:'❌ ไม่อนุมัติ',              bg:'#fee2e2',c:'#991b1b', step:4},
+  approved:   {l:'✅ คปอ.อนุมัติแล้ว',        bg:'#cffafe',c:'#0e7490', step:5},
+  sv_accept:  {l:'📥 หัวหน้ารับเรื่องแล้ว',   bg:'#fef9c3',c:'#854d0e', step:6},
+  in_progress:{l:'⚒️ กำลังดำเนินการ',         bg:'#dbeafe',c:'#1e40af', step:7},
+  done:       {l:'🏆 เสร็จสิ้น',               bg:'#bbf7d0',c:'#14532d', step:8},
+};
+const MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+let recs=[],flt='all',selJP=null,selKP=null,selSV=null,midId=null;
+let imgB=null,imgA=null,svImg=null,isSaving=false,charts={};
+// ── Firebase URL เริ่มต้น (ไม่ต้องตั้งค่าทุกเครื่อง) ──
+const DEFAULT_FB_URL='https://rss-aam-default-rtdb.firebaseio.com';
+// ── Database Secret สำหรับ write (อ่านได้ทุกคน แต่เขียนได้เฉพาะแอปนี้) ──
+// วิธีได้ Secret: Firebase Console → Project Settings → Service accounts → Database secrets
+const DB_SECRET='EkZ5SgCcoOAzXYxUcFhZuAg1MLStYbtMBmoYWUXS';
+let fbUrl=localStorage.getItem('rss-fb-url')||DEFAULT_FB_URL;
+if(!localStorage.getItem('rss-fb-url')&&DEFAULT_FB_URL){
+  localStorage.setItem('rss-fb-url',DEFAULT_FB_URL);
+}
+// helper: สร้าง URL สำหรับ write พร้อม auth token
+function fbWriteUrl(path){
+  const base=fbUrl.replace(/\/$/,'');
+  const auth=DB_SECRET&&DB_SECRET!=='PASTE_YOUR_DATABASE_SECRET_HERE'?('?auth='+DB_SECRET):'';
+  return base+'/'+path+'.json'+auth;
+}
+
+// IMAGE LOCAL STORE
+function siL(id,f){try{const s=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');if(!s[id])s[id]={};Object.entries(f).forEach(([k,v])=>{if(v)s[id][k]=v;});localStorage.setItem(IMG_KEY,JSON.stringify(s));}catch(e){}}
+function liL(id){try{return JSON.parse(localStorage.getItem(IMG_KEY)||'{}')[id]||{};}catch(e){return{};}}
+function miL(arr){return arr.map(r=>{const m=liL(r.id);return{...r,beforeImg:r.beforeImg||m.beforeImg||null,afterImg:r.afterImg||m.afterImg||null,afterFixImg:r.afterFixImg||m.afterFixImg||null,jpSig:r.jpSig||m.jpSig||null,kpSig:r.kpSig||m.kpSig||null};});}
+function stI(arr){return arr.map(({beforeImg,afterImg,afterFixImg,jpSig,kpSig,...r})=>r);}
+
+// FIREBASE
+async function save(){
+  if(isSaving)return;isSaving=true;
+  recs.forEach(r=>siL(r.id,{beforeImg:r.beforeImg,afterImg:r.afterImg,afterFixImg:r.afterFixImg,jpSig:r.jpSig,kpSig:r.kpSig}));
+  try{localStorage.setItem(SK,JSON.stringify(recs));}catch(e){}
+  if(fbUrl){
+    try{
+      const slim=stI(recs);
+      await fetch(fbWriteUrl(SK),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(slim)});
+      // บันทึกรูปแต่ละ record แยก node ตาม id เพื่อป้องกันรูปสลับ
+      for(const r of recs){
+        const imgs={};
+        if(r.beforeImg)  imgs.b =r.beforeImg;
+        if(r.afterImg)   imgs.a =r.afterImg;
+        if(r.afterFixImg)imgs.f =r.afterFixImg;
+        if(r.jpSig)      imgs.js=r.jpSig;
+        if(r.kpSig)      imgs.ks=r.kpSig;
+        if(Object.keys(imgs).length){
+          try{
+            await fetch(fbWriteUrl('rssimg/'+r.id),{
+              method:'PUT',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify(imgs)
+            });
+          }catch(ei){console.warn('img save err',r.id,ei);}
+        }
+      }
+    }catch(e){console.warn('FB save',e);}
+  }
+  isSaving=false;
+}
+async function fbGetImg(id){
+  try{
+    const r=await fetch(fbUrl.replace(/\/$/,'')+'/rssimg/'+id+'.json');
+    if(r.ok){const d=await r.json();if(d)return d;}
+  }catch(e){}
+  return null;
+}
+async function load(){
+  let ok=false;
+  const slEl=document.getElementById('sl');
+  if(slEl)slEl.textContent='⏳ กำลังโหลด...';
+  if(fbUrl){
+    try{
+      const r=await fetch(fbUrl.replace(/\/$/,'')+'/'+SK+'.json?t='+Date.now());
+      if(r.ok){
+        const d=await r.json();
+        if(Array.isArray(d)){recs=miL(d);ok=true;}
+        else if(d===null){recs=[];ok=true;}
+        else{console.warn('FB: unexpected data',typeof d);}
+      } else {
+        console.warn('FB HTTP error:',r.status);
+        // 401/403 = Firebase Rules ปิดอยู่
+        if(r.status===401||r.status===403){
+          toast('⚠️ Firebase Rules ปิดการอ่าน กรุณาตั้ง Rules เป็น read:true','#fef9c3','#92400e');
+        }
+      }
+    }catch(e){
+      console.warn('FB load error:',e);
+      toast('⚠️ ไม่สามารถเชื่อมต่อ Firebase ได้','#fee2e2','#dc2626');
+    }
+  }
+  if(!ok){try{const lo=localStorage.getItem(SK);if(lo)recs=miL(JSON.parse(lo));}catch(e){}}
+  // โหลดรูปจาก Firebase โดยใช้ id (ไม่ใช้ index เพื่อป้องกันรูปสลับ)
+  if(fbUrl&&recs.length){
+    recs.forEach(async(rec)=>{
+      const imgs=await fbGetImg(rec.id);
+      if(imgs){
+        // หา record ด้วย id ทุกครั้ง ไม่ใช้ index
+        const idx=recs.findIndex(r=>r.id===rec.id);
+        if(idx<0)return;
+        const r=recs[idx];
+        recs[idx]={...r,
+          beforeImg:  r.beforeImg  ||imgs.b ||null,
+          afterImg:   r.afterImg   ||imgs.a ||null,
+          afterFixImg:r.afterFixImg||imgs.f ||null,
+          jpSig:      r.jpSig      ||imgs.js||null,
+          kpSig:      r.kpSig      ||imgs.ks||null,
+        };
+        siL(rec.id,{
+          beforeImg:recs[idx].beforeImg,
+          afterImg:recs[idx].afterImg,
+          afterFixImg:recs[idx].afterFixImg,
+          jpSig:recs[idx].jpSig,
+          kpSig:recs[idx].kpSig
+        });
+      }
+    });
+  }
+  renderAll();
+  updateTopbar();
+  dbSetView('area');
+  const t=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sl').textContent=(fbUrl?'🔥 Firebase':'💾 Local')+' · '+t;
+}
+
+// ── Auto-refresh จาก Firebase ทุก 30 วินาที ──
+function startAutoRefresh(){
+  if(window._autoRefreshTimer)clearInterval(window._autoRefreshTimer);
+  if(!fbUrl)return;
+  window._autoRefreshTimer=setInterval(async()=>{
+    try{
+      const r=await fetch(fbUrl.replace(/\/$/,'')+'/'+SK+'.json?t='+Date.now());
+      if(r.ok){
+        const d=await r.json();
+        if(Array.isArray(d)){
+          recs=miL(d);
+          renderAll();
+          const t2=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+          document.getElementById('sl').textContent='🔥 Firebase · '+t2;
+        }
+      }
+    }catch(e){}
+  },30000);
+}
+// ── Firebase Modal Security ──
+function openFbModal(){
+  // เฉพาะ master หรือ jp เท่านั้น
+  if(currentRole==='master'||currentRole==='jp'){
+    document.getElementById('fb-modal').classList.add('on');
+    // แสดง role badge
+    const badge=document.getElementById('fb-role-badge');
+    if(badge) badge.textContent='เข้าใช้งานในฐานะ: '+(ROLE_NAMES[currentRole]||currentRole);
+    // แสดงปุ่ม ยกเลิก เฉพาะ master
+    const db=document.getElementById('fb-disconnect-btn');
+    if(db) db.style.display=currentRole==='master'?'':'none';
+  } else {
+    showToastPw('⛔ เฉพาะ จป. หรือ Master เท่านั้นที่เข้าตั้งค่านี้ได้');
+  }
+}
+function closeFbModal(){
+  document.getElementById('fb-modal').classList.remove('on');
+}
+function disconnectFBSecure(){
+  if(currentRole!=='master'){
+    showToastPw('⛔ เฉพาะ Master เท่านั้นที่ยกเลิก Firebase ได้');
+    return;
+  }
+  if(!confirm('ยืนยันยกเลิก Firebase และใช้ Local Storage แทน?'))return;
+  disconnectFB();
+}
+
+async function testFBConn(){
+  const url=(document.getElementById('fb-url-inp')?.value||fbUrl||'').trim();
+  const res=document.getElementById('fb-test-result');
+  if(!url){if(res)res.innerHTML='<span style="color:#dc2626">⚠️ กรุณาใส่ URL ก่อน</span>';return;}
+  if(res)res.innerHTML='<span style="color:#0891b2">⏳ กำลังทดสอบ...</span>';
+  try{
+    const r=await fetch(url.replace(/\/$/,'')+'/'+SK+'.json?t='+Date.now());
+    if(r.ok){
+      const d=await r.json();
+      const n=Array.isArray(d)?d.length:(d===null?0:'?');
+      if(res)res.innerHTML=`<span style="color:#059669">✅ เชื่อมต่อสำเร็จ! พบข้อมูล ${n} รายการ</span>`;
+    } else {
+      if(res)res.innerHTML=`<span style="color:#dc2626">❌ HTTP ${r.status} — ตรวจสอบ Firebase Rules<br><small>ไปที่ Firebase Console → Realtime Database → Rules<br>ตั้งค่า ".read": true, ".write": true</small></span>`;
+    }
+  }catch(e){
+    if(res)res.innerHTML='<span style="color:#dc2626">❌ ไม่สามารถเชื่อมต่อได้ — ตรวจสอบ URL หรืออินเทอร์เน็ต</span>';
+  }
+}
+function setFB(){
+  if(currentRole!=='master'&&currentRole!=='jp'){
+    showToastPw('⛔ ไม่มีสิทธิ์เปลี่ยนการตั้งค่า Firebase');return;
+  }
+  const v=document.getElementById('fb-url-inp').value.trim();
+  if(!v){document.getElementById('fb-test-result').innerHTML='<span style="color:#dc2626">⚠️ กรุณาใส่ URL</span>';return;}
+  fbUrl=v;localStorage.setItem('rss-fb-url',v);
+  updFBSt();load();
+  document.getElementById('fb-test-result').innerHTML='<span style="color:#059669">✅ กำลังเชื่อมต่อ...</span>';
+  toast('🔥 เชื่อมต่อ Firebase แล้ว!','#ecfdf5','#059669');
+  setTimeout(()=>document.getElementById('fb-modal').classList.remove('on'),1500);
+}
+function disconnectFB(){fbUrl='';localStorage.removeItem('rss-fb-url');updFBSt();load();toast('💾 ใช้ Local Storage','#fef9c3','#92400e');}
+function updFBSt(){
+  startAutoRefresh(); // รีสตาร์ท auto-refresh เมื่อ URL เปลี่ยน
+  const si=document.getElementById('fbb-icon'),st=document.getElementById('fbb-txt'),fbb=document.getElementById('fbb'),cur=document.getElementById('fb-cur-url');
+  if(fbUrl){si.textContent='🔥';st.textContent='Firebase เชื่อมต่อแล้ว';st.style.color='#059669';fbb.style.background='#f0fdf4';fbb.style.borderColor='#86efac';if(cur)cur.innerHTML='<span style="color:#059669;font-weight:700">✅</span> '+fbUrl;if(document.getElementById('fb-url-inp'))document.getElementById('fb-url-inp').value=fbUrl;}
+  else{si.textContent='⚠️';st.textContent='ยังไม่ได้เชื่อมต่อ Firebase';st.style.color='#92400e';fbb.style.background='#fff7ed';fbb.style.borderColor='#fed7aa';if(cur)cur.textContent='ยังไม่ได้เชื่อมต่อ';}
+}
+
+// HELPERS
+const gid=()=>'RSS-'+Date.now()+'-'+~~(Math.random()*9999);
+const td=()=>new Date().toISOString().split('T')[0];
+const now=()=>new Date().toLocaleString('th-TH');
+const fd=d=>{if(!d)return'-';try{return new Date(d).toLocaleDateString('th-TH');}catch{return d;}};
+const sc=s=>s==='A'?'#dc2626':s==='B'?'#d97706':s==='C'?'#854d0e':'#64748b';
+const sbg=s=>s==='A'?'#fee2e2':s==='B'?'#fff3cd':s==='C'?'#fef9c3':'#f1f5f9';
+const badge=st=>{
+  const cfg=SCFG[st]||{l:st,bg:'#f1f5f9',c:'#64748b',step:0};
+  return`<span class="badge" style="background:${cfg.bg};color:${cfg.c};white-space:nowrap;font-weight:700;padding:3px 10px;border-radius:20px;font-size:11px;">${cfg.l}</span>`;
+};
+
+// คำนวณ "สถานะล่าสุด" (next action needed)
+function nextStep(st){
+  const map={
+    pending:    {l:'🔍 จป.ต้องตรวจสอบ',       bg:'#fef9c3',c:'#92400e'},
+    jp_back:    {l:'✏️ รอพนักงานแก้ไข',        bg:'#fee2e2',c:'#991b1b'},
+    jp_ok:      {l:'📋 รอ คปอ.พิจารณา',        bg:'#ede9fe',c:'#5b21b6'},
+    rejected:   {l:'🚫 ปิดเรื่อง',             bg:'#fee2e2',c:'#991b1b'},
+    approved:   {l:'⚒️ รอหัวหน้าดำเนินการ',   bg:'#fef3c7',c:'#92400e'},
+    sv_accept:  {l:'⚒️ รอหัวหน้าดำเนินการ',   bg:'#fef3c7',c:'#92400e'},
+    in_progress:{l:'📸 รอรูปหลังแก้ไข',        bg:'#dbeafe',c:'#1e40af'},
+    done:       {l:'✅ เสร็จสมบูรณ์',           bg:'#bbf7d0',c:'#14532d'},
+  };
+  const cfg=map[st]||{l:'-',bg:'#f1f5f9',c:'#94a3b8'};
+  return`<span style="background:${cfg.bg};color:${cfg.c};white-space:nowrap;font-weight:700;padding:3px 10px;border-radius:20px;font-size:11px;border:1px dashed currentColor;">${cfg.l}</span>`;
+}
+const sevb=s=>s?`<span class="badge" style="background:${sbg(s)};color:${sc(s)}">ระดับ ${s}</span>`:'<span style="color:var(--dim)">-</span>';
+const sid=id=>(id||'').split('-')[1]?.slice(-6)||(id||'').slice(-6);
+const isV=v=>v&&(v.startsWith('data:')||v.startsWith('http'));
+
+// ─── ROLE-BASED LOGIN SYSTEM ───
+// รหัสประจำบทบาท (แก้ได้ที่นี่)
+const ROLE_PW = {
+  jp:  'SAFETY001',  // 🦺 จป.วิชาชีพ
+  kp:  'KPAO2024',   // 🏛️ ประธาน คปอ.
+  sv:  'SUPER2024',  // 👔 หัวหน้างาน
+  master: 'AAMMASTER' // 🔑 Master (เข้าได้ทุกแท็บ)
+};
+const ROLE_TABS = {jp:['jp','db','all'],kp:['kp','db','all'],sv:['sv','db','all'],master:['jp','kp','sv','db','all'],emp:['all']};
+const ROLE_NAMES = {jp:'🦺 จป.วิชาชีพ',kp:'🏛️ ประธาน คปอ.',sv:'👔 หัวหน้างาน',master:'🔑 Master',emp:'👤 พนักงาน'};
+const PROTECTED_TABS = ['jp','kp']; // เฉพาะ จป. และ คปอ. ต้องใส่รหัส
+
+// session state
+let currentRole = null;   // 'jp','kp','sv','master','emp',null
+let currentEmpId = null;  // empId ที่ login
+let pwPendingTab = null;
+
+// ─── TAB SWITCH ───
+function sw(t){
+  // แท็บสาธารณะ (home, em, all) เข้าได้เลย
+  if(!PROTECTED_TABS.includes(t)){doSw(t);return;}
+  // ถ้า login แล้วและมีสิทธิ์
+  if(currentRole){
+    const allowed = ROLE_TABS[currentRole]||[];
+    if(allowed.includes(t)||allowed.includes('all')){doSw(t);return;}
+    showToastPw('⛔ บทบาทของคุณไม่มีสิทธิ์เข้าแท็บนี้');return;
+  }
+  // ยังไม่ login → เปิด login modal
+  pwPendingTab=t;
+  openLoginModal();
+}
+function doSw(t){
+  document.querySelectorAll('.pn').forEach(p=>p.classList.remove('on'));
+  const el=document.getElementById('pn-'+t);if(el)el.classList.add('on');
+  document.querySelectorAll('.tb').forEach(b=>{b.classList.remove('on');if(b.getAttribute('onclick')==="sw('"+t+"')")b.classList.add('on');});
+  renderAll();
+  if(t==='jp')setTimeout(()=>initCv('jp-sig-cv'),80);
+  if(t==='kp')setTimeout(()=>initCv('kp-sig-cv'),80);
+}
+
+// ─── LOGIN MODAL ───
+function openLoginModal(){
+  document.getElementById('pw-step1').style.display='';
+  document.getElementById('pw-step2').style.display='none';
+  document.getElementById('pw-inp').value='';
+  document.getElementById('pw-inp2').value='';
+  document.getElementById('pw-err').textContent='';
+  document.getElementById('pw-title').textContent='เข้าสู่ระบบ RSS';
+  document.getElementById('pw-sub').textContent='ใส่รหัสพนักงาน หรือ รหัสประจำบทบาท';
+  document.getElementById('pw-overlay').classList.add('on');
+  setTimeout(()=>document.getElementById('pw-inp').focus(),80);
+}
+function pwCheck(){
+  const v=document.getElementById('pw-inp').value.trim();
+  if(!v){document.getElementById('pw-err').textContent='กรุณาใส่รหัส';return;}
+  // ตรวจสอบบทบาท
+  let role=null;
+  for(const [r,pw] of Object.entries(ROLE_PW)){if(v===pw){role=r;break;}}
+  if(role){
+    // login เป็นบทบาทนั้น
+    currentRole=role;currentEmpId=null;
+    closePwModal();
+    updateTopbar();
+    if(pwPendingTab){const t=pwPendingTab;pwPendingTab=null;sw(t);}
+    showToastPw('✅ เข้าสู่ระบบ '+ROLE_NAMES[role]+' สำเร็จ');
+    return;
+  }
+  // ตรวจสอบรหัสพนักงาน
+  const matched=recs.filter(r=>r.empId===v);
+  if(matched.length>0){
+    currentRole='emp';currentEmpId=v;
+    closePwModal();
+    updateTopbar();
+    doSw('all'); // ไปแท็บข้อมูลรวมของตัวเอง
+    showToastPw('✅ เข้าสู่ระบบสำเร็จ — '+matched[0].name);
+    return;
+  }
+  // ไม่พบ
+  document.getElementById('pw-err').textContent='❌ ไม่พบรหัสพนักงานหรือรหัสผ่านนี้';
+  document.getElementById('pw-inp').value='';
+  document.getElementById('pw-inp').focus();
+  const box=document.getElementById('pw-box');
+  box.style.animation='none';setTimeout(()=>{box.style.animation='shake .3s ease';},10);
+}
+function closePwModal(){document.getElementById('pw-overlay').classList.remove('on');}
+function pwCancel(){closePwModal();pwPendingTab=null;}
+function logout(){
+  currentRole=null;currentEmpId=null;
+  updateTopbar();
+  doSw('home');
+  showToastPw('👋 ออกจากระบบแล้ว');
+}
+function updateTopbar(){
+  const bar=document.getElementById('login-bar');
+  if(!bar)return;
+  if(currentRole){
+    const nm=currentEmpId?('👤 '+currentEmpId):(ROLE_NAMES[currentRole]||currentRole);
+    bar.innerHTML=`<span style="font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:12px;">${nm}</span>
+    <button onclick="logout()" style="padding:3px 9px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;cursor:pointer;font-size:11px;font-family:'Sarabun',sans-serif;">ออกจากระบบ</button>`;
+  } else {
+    bar.innerHTML=`<button onclick="openLoginModal()" style="padding:4px 12px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Sarabun',sans-serif;">🔐 เข้าสู่ระบบ</button>`;
+  }
+  // อัปเดตแสดง/ซ่อนแท็บตามบทบาท
+  const allowed=currentRole?(ROLE_TABS[currentRole]||[]):[];
+  ['jp','kp','sv','db'].forEach(t=>{
+    const btn=document.querySelector(`.tb-${t}`);if(!btn)return;
+    const canAccess=currentRole&&(allowed.includes(t)||allowed.includes('all'));
+    btn.style.opacity=canAccess?'1':'0.5';
+    const lk=btn.querySelector('.pw-lock');
+    if(lk)lk.style.display=canAccess?'none':'';
+  });
+}
+function showToastPw(msg){
+  const t=document.createElement('div');
+  t.className='tfl';t.style.background='#1e293b';t.style.color='#fff';
+  t.textContent=msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2800);
+}
+
+// SIGNATURE
+function swTab(role,mode){
+  ['type','draw'].forEach(m=>{
+    const p=document.getElementById(role+'-panel-'+m);if(p)p.classList.toggle('on',m===mode);
+  });
+  const tabs=document.querySelectorAll('#pn-'+role+' .sig-tab');
+  if(tabs.length>=2){tabs[0].classList.toggle('on',mode==='type');tabs[1].classList.toggle('on',mode==='draw');}
+  if(mode==='draw')setTimeout(()=>initCv(role+'-sig-cv'),60);
+}
+function updPre(r){const v=document.getElementById(r+'-sig-txt')?.value||'';const p=document.getElementById(r+'-sig-pre');if(p)p.textContent=v;}
+function initCv(id){
+  const c=document.getElementById(id);if(!c||c._init)return;c._init=true;
+  const ctx=c.getContext('2d');ctx.strokeStyle='#1a3a8f';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
+  let dw=false,lx=0,ly=0;
+  function pos(e){const r=c.getBoundingClientRect(),sx=c.width/r.width,sy=c.height/r.height;if(e.touches)return{x:(e.touches[0].clientX-r.left)*sx,y:(e.touches[0].clientY-r.top)*sy};return{x:(e.clientX-r.left)*sx,y:(e.clientY-r.top)*sy};}
+  function dn(e){e.preventDefault();dw=true;const p=pos(e);lx=p.x;ly=p.y;}
+  function mv(e){e.preventDefault();if(!dw)return;const p=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;}
+  function up(){dw=false;}
+  c.addEventListener('mousedown',dn);c.addEventListener('mousemove',mv);c.addEventListener('mouseup',up);c.addEventListener('mouseleave',up);
+  c.addEventListener('touchstart',dn,{passive:false});c.addEventListener('touchmove',mv,{passive:false});c.addEventListener('touchend',up);
+}
+function clCv(id){const c=document.getElementById(id);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function getSig(role){
+  const txt=document.getElementById(role+'-sig-txt')?.value?.trim();
+  if(txt)return txt;
+  const c=document.getElementById(role+'-sig-cv');
+  if(c){const px=c.getContext('2d').getImageData(0,0,c.width,c.height).data;if(Array.from(px).some((v,i)=>i%4===3&&v>10))return c.toDataURL('image/png');}
+  return null;
+}
+
+// FILTER
+function sf(f){
+  flt=f;
+  document.querySelectorAll('.fb').forEach(b=>b.style.cssText='');
+  const FC={all:'#1d4ed8',pending:'#92400e',jp_back:'#991b1b',jp_ok:'#5b21b6',rejected:'#991b1b',approved:'#0e7490',sv_accept:'#854d0e',in_progress:'#92400e',sv_done:'#1e40af',done:'#064e3b'};
+  const FB={all:'#eff6ff',pending:'#fefce8',jp_back:'#fee2e2',jp_ok:'#ede9fe',rejected:'#fee2e2',approved:'#cffafe',sv_accept:'#fef9c3',in_progress:'#fef3c7',sv_done:'#dbeafe',done:'#d1fae5'};
+  const btn=document.getElementById('fb-'+f);
+  if(btn){btn.style.background=FB[f]||'#f1f5f9';btn.style.color=FC[f]||'#333';btn.style.borderColor=FC[f]||'#999';}
+  renderDB();
+}
+
+// ─── ImgBB Image Upload ───
+const IMGBB_KEY='1d6dfdc6cd2846c3b1444b24d1d854d1';
+function compressImg(src,cb){
+  const img=new Image();img.onload=()=>{
+    const MAX=900,q=0.75;let w=img.width,h=img.height;
+    if(w>MAX||h>MAX){if(w>h){h=Math.round(h*MAX/w);w=MAX;}else{w=Math.round(w*MAX/h);h=MAX;}}
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(img,0,0,w,h);cb(cv.toDataURL('image/jpeg',q));
+  };img.src=src;
+}
+async function uploadImgBB(b64){
+  try{
+    const raw=b64.includes(',')? b64.split(',')[1]:b64;
+    const fd=new FormData();fd.append('key',IMGBB_KEY);fd.append('image',raw);
+    const r=await fetch('https://api.imgbb.com/1/upload',{method:'POST',body:fd});
+    const d=await r.json();if(d.success)return d.data.url;
+  }catch(e){console.warn('ImgBB',e);}
+  return null;
+}
+
+// FORM HELPERS
+function toggleOther(sId,iId){const s=document.getElementById(sId),i=document.getElementById(iId);if(s.value==='อื่นๆ'){i.style.display='block';i.focus();}else{i.style.display='none';i.value='';}}
+function getV(sId,iId){const s=document.getElementById(sId);if(s.value==='อื่นๆ'){const t=document.getElementById(iId).value.trim();return t?'อื่นๆ: '+t:'อื่นๆ';}return s.value;}
+function tck(l,id){setTimeout(()=>{const cb=document.getElementById(id);l.classList.toggle('on',cb.checked);},0);}
+function psv(l,v){document.querySelectorAll('.ri').forEach(r=>{r.style.background='#f8fafc';r.style.borderColor='var(--bd)';});l.style.background=sbg(v);l.style.borderColor=sc(v);}
+function lim(s,inp){
+  const f=inp.files[0];if(!f)return;
+  const pid=s==='b'?'ibp':'iap';
+  document.getElementById(pid).innerHTML='<div style="font-size:11px;color:#1d4ed8;padding:8px">⏳ กำลังอัปโหลด...</div>';
+  const r=new FileReader();r.onload=async ev=>{
+    compressImg(ev.target.result,async src=>{
+      const url=await uploadImgBB(src);const final=url||src;
+      const tag=url?`<div style="font-size:10px;color:#059669;margin-bottom:3px">☁️ อัปโหลดสำเร็จ</div>`:`<div style="font-size:10px;color:#d97706;margin-bottom:3px">📱 Local only</div>`;
+      if(s==='b'){imgB=final;document.getElementById('ibp').innerHTML=tag+`<img src="${final}" style="max-width:100%;max-height:110px;border-radius:6px;object-fit:cover"><br><button class="btn b-red" style="margin-top:4px;font-size:10px" onclick="clim('b');event.stopPropagation()">ลบ</button>`;}
+      else{imgA=final;document.getElementById('iap').innerHTML=tag+`<img src="${final}" style="max-width:100%;max-height:110px;border-radius:6px;object-fit:cover"><br><button class="btn b-red" style="margin-top:4px;font-size:10px" onclick="clim('a');event.stopPropagation()">ลบ</button>`;}
+    });
+  };r.readAsDataURL(f);
+}
+function clim(s){if(s==='b'){imgB=null;document.getElementById('ibp').innerHTML='<div style="font-size:28px">📷</div><div style="font-size:11px;color:var(--dim);margin-top:3px">คลิกเพื่ออัปโหลด</div>';}else{imgA=null;document.getElementById('iap').innerHTML='<div style="font-size:28px">📷</div><div style="font-size:11px;color:var(--dim);margin-top:3px">คลิกเพื่ออัปโหลด</div>';}}
+function svli(inp){const f=inp.files[0];if(!f)return;
+  document.getElementById('sv-ip').innerHTML='<div style="font-size:11px;color:#1d4ed8;padding:8px">⏳ กำลังอัปโหลด...</div>';
+  const r=new FileReader();r.onload=async ev=>{compressImg(ev.target.result,async src=>{
+    const url=await uploadImgBB(src);const final=url||src;
+    const tag=url?`<div style="font-size:10px;color:#059669;margin-bottom:2px">☁️ อัปโหลดแล้ว</div>`:`<div style="font-size:10px;color:#d97706;margin-bottom:2px">📱 Local only</div>`;
+    svImg=final;document.getElementById('sv-ip').innerHTML=tag+`<img src="${final}" style="max-width:100%;max-height:90px;border-radius:6px;object-fit:cover"><br><button class="btn b-red" style="margin-top:3px;font-size:10px" onclick="svImg=null;document.getElementById('sv-ip').innerHTML='<div style=\'font-size:24px\'>📷</div>';event.stopPropagation()">ลบ</button>`;
+  });};r.readAsDataURL(f);}
+
+// SUBMIT
+async function sub(){
+  const name=document.getElementById('fn').value.trim(),eid=document.getElementById('fe').value.trim();
+  const dept=getV('fd','fd-other'),area=getV('fs','fs-other');
+  const dts=[];['d1','d2','d3','d4','d5','d6'].forEach(id=>{const cb=document.getElementById(id);if(cb?.checked)dts.push(cb.value);});
+  const sevEl=document.querySelector('input[name="ev"]:checked');
+  const suggestion=document.getElementById('fg').value.trim();
+  const equipment=document.getElementById('fq').value.trim();
+
+  // ── ตรวจสอบข้อบังคับทุกช่อง ──
+  const errors=[];
+  if(!name)           errors.push('❌ ชื่อ-นามสกุล');
+  if(!eid)            errors.push('❌ รหัสพนักงาน');
+  if(!dept)           errors.push('❌ แผนก');
+  if(!area)           errors.push('❌ พื้นที่ปฏิบัติงาน');
+  if(!equipment)      errors.push('❌ เครื่องจักร/อุปกรณ์ที่ทำให้เกิดอันตราย');
+  if(!dts.length)     errors.push('❌ ประเภทอันตราย (เลือกอย่างน้อย 1 ข้อ)');
+  if(!sevEl)          errors.push('❌ ระดับความรุนแรง');
+  if(!suggestion)     errors.push('❌ ข้อเสนอแนะเพื่อปรับปรุง');
+
+  if(errors.length){
+    // แสดง error toast + highlight ช่องที่ยังไม่กรอก
+    showFormErrors(errors);
+    highlightMissing({name,eid,dept,area,equipment,dts,sevEl,suggestion});
+    return;
+  }
+
+  // ล้าง error highlight
+  clearFormHighlights();
+
+  const bs=document.getElementById('bsub');bs.disabled=true;bs.textContent='⏳ กำลังส่ง...';
+  recs.unshift({id:gid(),name,empId:eid,department:dept,date:document.getElementById('fdt').value||td(),system:area,equipment,dangerTypes:dts,severity:sevEl?sevEl.value:'',suggestion,beforeImg:imgB,afterImg:imgA,status:'pending',createdAt:td(),jpComment:'',jpAt:'',jpSig:null,kpComment:'',kpAt:'',kpType:'',kpSig:null,assignee:'',deadline:'',doneDate:'',actionDetail:'',svNote:'',afterFixImg:null,editLog:[]});
+  await save();
+  ['fn','fe','fq','fg'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('fd').value='';document.getElementById('fs').value='';
+  document.getElementById('fd-other').style.display='none';document.getElementById('fd-other').value='';
+  document.getElementById('fs-other').style.display='none';document.getElementById('fs-other').value='';
+  document.getElementById('fdt').value=td();
+  ['d1','d2','d3','d4','d5','d6'].forEach(i=>{const cb=document.getElementById(i);if(cb)cb.checked=false;cb?.closest('label')?.classList.remove('on');});
+  document.querySelectorAll('input[name="ev"]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.ri').forEach(r=>{r.style.background='';r.style.borderColor='';});
+  clim('b');clim('a');bs.disabled=false;bs.textContent='📤 ส่งแบบฟอร์ม RSS';
+  const t=document.getElementById('t-em');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4000);
+  renderAll();
+}
+
+// ── Form Validation Helpers ──
+function showFormErrors(errors){
+  // ลบ error panel เก่า
+  const old=document.getElementById('form-err-panel');if(old)old.remove();
+  const panel=document.createElement('div');
+  panel.id='form-err-panel';
+  panel.style.cssText='position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:99999;background:#fff;border:2px solid #dc2626;border-radius:14px;padding:16px 20px;min-width:280px;max-width:420px;box-shadow:0 8px 32px rgba(220,38,38,.25);animation:fadeIn .2s;';
+  panel.innerHTML=`<div style="font-size:14px;font-weight:800;color:#dc2626;margin-bottom:10px;">⚠️ กรุณากรอกข้อมูลให้ครบก่อนส่ง</div>
+    <div style="display:flex;flex-direction:column;gap:5px;">${errors.map(e=>`<div style="font-size:13px;color:#374151;">${e}</div>`).join('')}</div>
+    <button onclick="document.getElementById('form-err-panel').remove()" style="margin-top:12px;width:100%;padding:8px;background:#dc2626;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;">ตกลง</button>`;
+  document.body.appendChild(panel);
+  // auto-remove หลัง 6 วินาที
+  setTimeout(()=>{const p=document.getElementById('form-err-panel');if(p)p.remove();},6000);
+}
+function highlightMissing({name,eid,dept,area,equipment,dts,sevEl,suggestion}){
+  const hi='2px solid #dc2626', ok='';
+  const fn=document.getElementById('fn');if(fn)fn.style.border=name?ok:hi;
+  const fe=document.getElementById('fe');if(fe)fe.style.border=eid?ok:hi;
+  const fd=document.getElementById('fd');if(fd)fd.style.border=dept?ok:hi;
+  const fs=document.getElementById('fs');if(fs)fs.style.border=area?ok:hi;
+  const fq=document.getElementById('fq');if(fq)fq.style.border=equipment?ok:hi;
+  const fg=document.getElementById('fg');if(fg)fg.style.border=suggestion?ok:hi;
+  // danger types
+  const dtBox=document.querySelector('.pcbg')||document.querySelector('[id="d1"]')?.closest('div.g2');
+  const dtWrap=document.getElementById('d1')?.closest('.rh')||document.getElementById('d1')?.parentElement?.parentElement;
+  if(dtWrap)dtWrap.style.outline=dts.length?'':'2px solid #dc2626';
+  // severity
+  const sevWrap=document.querySelector('.ri')?.parentElement;
+  if(sevWrap)sevWrap.style.outline=sevEl?'':'2px solid #dc2626';
+  // scroll to first error
+  const firstErr=[fn,fe,fd,fs,fq,fg].find(el=>el&&el.style.border===hi);
+  if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function clearFormHighlights(){
+  ['fn','fe','fd','fs','fq','fg'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.border='';});
+  const dtWrap=document.getElementById('d1')?.parentElement?.parentElement;
+  if(dtWrap)dtWrap.style.outline='';
+  const sevWrap=document.querySelector('.ri')?.parentElement;
+  if(sevWrap)sevWrap.style.outline='';
+  const p=document.getElementById('form-err-panel');if(p)p.remove();
+}
+
+// RENDER DASHBOARD + CHARTS
+// ── Dashboard view toggle ──
+let dbView='area';
+const dbCharts={};
+// Register datalabels plugin ถ้ามี
+if(typeof ChartDataLabels!=='undefined')Chart.register(ChartDataLabels);
+function mkDBC(id,cfg){
+  if(dbCharts[id]){dbCharts[id].destroy();delete dbCharts[id];}
+  const el=document.getElementById(id);
+  if(el)dbCharts[id]=new Chart(el,cfg);
+}
+function dbSetView(v){
+  dbView=v;
+  const btnA=document.getElementById('db-tab-area');
+  const btnD=document.getElementById('db-tab-dept');
+  if(btnA){btnA.style.background=v==='area'?'rgba(255,255,255,.25)':'rgba(255,255,255,.08)';btnA.style.color=v==='area'?'#fff':'rgba(255,255,255,.65)';}
+  if(btnD){btnD.style.background=v==='dept'?'rgba(255,255,255,.25)':'rgba(255,255,255,.08)';btnD.style.color=v==='dept'?'#fff':'rgba(255,255,255,.65)';}
+  renderDB();
+}
+
+function renderDB(){
+  const yr=new Date().getFullYear();
+  const ylbl=document.getElementById('db-year-label');
+  if(ylbl)ylbl.textContent='ติดตามสถานะ · ปี '+yr+' · AAM';
+  const total=recs.length;
+  const sevA=recs.filter(r=>r.severity==='A').length;
+  const inProg=recs.filter(r=>r.status==='in_progress').length;
+  const done=recs.filter(r=>r.status==='done').length;
+
+  // ── KPI cards (dark glass style) ──
+  const kpiEl=document.getElementById('db-kpi');
+  if(kpiEl){
+    const kpis=[
+      {icon:'📋',val:total,  lbl:'RSS ทั้งหมด',     bg:'#eff6ff',col:'#1d4ed8',bc:'#bfdbfe'},
+      {icon:'🔴',val:sevA,   lbl:'ระดับ A เร่งด่วน',bg:'#fef2f2',col:'#dc2626',bc:'#fecaca'},
+      {icon:'⚒️',val:inProg, lbl:'กำลังดำเนินการ',  bg:'#f5f3ff',col:'#7c3aed',bc:'#ddd6fe'},
+      {icon:'🏆',val:done,   lbl:'เสร็จสิ้นแล้ว',   bg:'#f0fdf4',col:'#059669',bc:'#bbf7d0'},
+    ];
+    kpiEl.innerHTML=kpis.map(k=>`
+      <div style="background:${k.bg};border:2px solid ${k.bc};border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 10px rgba(0,0,0,.06)'">
+        <div style="position:absolute;top:-8px;right:-8px;font-size:38px;opacity:.08;">${k.icon}</div>
+        <div style="width:40px;height:40px;border-radius:12px;background:${k.col}18;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${k.icon}</div>
+        <div>
+          <div style="font-size:26px;font-weight:900;color:${k.col};line-height:1;">${k.val}</div>
+          <div style="font-size:11px;color:${k.col};margin-top:3px;font-weight:700;opacity:.8;">${k.lbl}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── Severity Donut ──
+  const sA=recs.filter(r=>r.severity==='A').length;
+  const sB=recs.filter(r=>r.severity==='B').length;
+  const sC=recs.filter(r=>r.severity==='C').length;
+  const totSev=document.getElementById('ch-sev-total');
+  if(totSev)totSev.textContent=total;
+  mkDBC('ch-sev',{type:'doughnut',data:{
+    labels:['ระดับ A','ระดับ B','ระดับ C'],
+    datasets:[{data:[sA,sB,sC],backgroundColor:['#ef4444','#f59e0b','#facc15'],borderColor:'#fff',borderWidth:3,hoverOffset:10}]
+  },options:{cutout:'72%',responsive:true,maintainAspectRatio:true,animation:{duration:900,easing:'easeOutQuart'},
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>{const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return ' '+ctx.label+': '+ctx.parsed+' ('+(t?Math.round(ctx.parsed/t*100):0)+'%)'}}},
+      datalabels:{
+        display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,
+        color:'#0f172a',
+        font:{size:12,family:'Sarabun',weight:'900'},
+        textShadowBlur:3,
+        textShadowColor:'rgba(255,255,255,.8)',
+        formatter:v=>v>0?v:null,
+      }
+    }
+  }});
+  const legSev=document.getElementById('ch-sev-legend');
+  if(legSev)legSev.innerHTML=[{c:'#ef4444',l:'ระดับ A',v:sA},{c:'#f59e0b',l:'ระดับ B',v:sB},{c:'#facc15',l:'ระดับ C',v:sC}].map(x=>`
+    <div style="display:flex;align-items:center;gap:7px;padding:5px 8px;background:#f8fafc;border-radius:8px;">
+      <div style="width:9px;height:9px;border-radius:50%;background:${x.c};flex-shrink:0;"></div>
+      <span style="font-size:11px;color:#1e293b;font-weight:700;flex:1;">${x.l}</span>
+      <span style="font-size:13px;font-weight:900;color:#0f172a;">${x.v}</span>
+    </div>`).join('');
+
+  // ── Monthly Bar ──
+  const mCnt=Array(12).fill(0),mDone=Array(12).fill(0);
+  recs.forEach(r=>{const d=new Date(r.date||r.createdAt);if(d.getFullYear()===yr){mCnt[d.getMonth()]++;if(r.status==='done')mDone[d.getMonth()]++;}});
+  mkDBC('ch-month',{type:'bar',data:{
+    labels:MN,
+    datasets:[
+      {label:'RSS ทั้งหมด',data:mCnt,backgroundColor:'rgba(59,130,246,.75)',borderColor:'#3b82f6',borderWidth:1.5,borderRadius:8,borderSkipped:false},
+      {label:'แก้ไขแล้ว',data:mDone,backgroundColor:'rgba(5,150,105,.75)',borderColor:'#059669',borderWidth:1.5,borderRadius:8,borderSkipped:false},
+    ]
+  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:800},
+    plugins:{legend:{position:'top',labels:{font:{size:12,family:'Sarabun',weight:'600'},color:'#374151',boxWidth:12,padding:14,usePointStyle:true}},
+      tooltip:{backgroundColor:'rgba(15,23,42,.92)',titleFont:{size:13,family:'Sarabun',weight:'bold'},bodyFont:{size:12,family:'Sarabun'},padding:12,cornerRadius:10},
+      datalabels:{
+        display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,
+        anchor:'end',align:'top',offset:2,
+        font:{size:11,family:'Sarabun',weight:'700'},
+        color:ctx=>ctx.datasetIndex===0?'#1d4ed8':'#059669',
+        formatter:v=>v>0?v:null,
+      }},
+    scales:{x:{grid:{display:false},ticks:{font:{size:11,family:'Sarabun',weight:'600'},color:'#64748b'}},
+      y:{grid:{color:'#f1f5f9'},ticks:{font:{size:11,family:'Sarabun',weight:'600'},color:'#64748b',stepSize:1},beginAtZero:true}}}});
+
+  // ── ประเภทอันตราย (Bar Chart) ──
+  const dOpt=['เครื่องจักร','วัตถุหนักตกใส่','ยานพาหนะ','ตกจากที่สูง','กระแสไฟฟ้า','อื่นๆ'];
+  const dColors=['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ef4444','#64748b'];
+  const dCntArr=DOPT.map(o=>recs.filter(r=>(r.dangerTypes||[]).includes(o)).length);
+  mkDBC('ch-danger',{type:'bar',data:{
+    labels:dOpt,
+    datasets:[{
+      label:'จำนวน RSS',
+      data:dCntArr,
+      backgroundColor:dColors.map(c=>c+'cc'),
+      borderColor:dColors,
+      borderWidth:2,
+      borderRadius:10,
+      borderSkipped:false,
+    }]
+  },options:{
+    responsive:true,maintainAspectRatio:false,animation:{duration:800},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'rgba(15,23,42,.92)',
+        titleFont:{size:13,family:'Sarabun',weight:'bold'},
+        bodyFont:{size:12,family:'Sarabun'},
+        padding:12,cornerRadius:10,
+        callbacks:{label:ctx=>' จำนวน: '+ctx.parsed.y+' รายการ'}
+      },
+      datalabels:{
+        display:ctx=>ctx.dataset.data[ctx.dataIndex]>0,
+        anchor:'end',align:'top',offset:4,
+        font:{size:13,family:'Sarabun',weight:'900'},
+        color:ctx=>dColors[ctx.dataIndex],
+        formatter:v=>v>0?v:null,
+      }
+    },
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:12,family:'Sarabun',weight:'700'},color:'#374151'}},
+      y:{grid:{color:'#f1f5f9'},ticks:{font:{size:11,family:'Sarabun',weight:'600'},color:'#64748b',stepSize:1},beginAtZero:true,
+         suggestedMax:Math.max(...dCntArr)+3}
+    }
+  }});
+
+  // ── สถานะการดำเนินการ ──
+  const apvDef=[
+    {icon:'⚒️',lbl:'รอหัวหน้างานดำเนินการ', keys:['approved','sv_accept'],  col:'#92400e',bg:'#fefce8',bc:'#fde68a'},
+    {icon:'🔧',lbl:'อยู่ระหว่างดำเนินการ',   keys:['in_progress'],           col:'#1e40af',bg:'#eff6ff',bc:'#bfdbfe'},
+    {icon:'🏆',lbl:'ดำเนินการเสร็จเรียบร้อย',keys:['done'],                  col:'#065f46',bg:'#f0fdf4',bc:'#86efac'},
+    {icon:'🦺',lbl:'จป.อนุมัติ',              keys:['jp_ok'],                 col:'#5b21b6',bg:'#f5f3ff',bc:'#ddd6fe'},
+    {icon:'✅',lbl:'คปอ.อนุมัติ',            keys:['approved','sv_accept','in_progress','done'], col:'#0e7490',bg:'#ecfeff',bc:'#a5f3fc'},
+    {icon:'⏳',lbl:'อยู่ระหว่างรอพิจารณา',   keys:['pending','jp_back'],     col:'#854d0e',bg:'#fef9c3',bc:'#fde68a'},
+  ];
+  const apvEl=document.getElementById('db-approval-cards');
+  if(apvEl){
+    apvEl.innerHTML=apvDef.map(a=>{
+      const v=recs.filter(r=>a.keys.includes(r.status)).length;
+      const pct=total?Math.round(v/total*100):0;
+      return `<div style="background:${a.bg};border:1.5px solid ${a.bc};border-radius:12px;padding:10px 8px;text-align:center;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 16px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;top:-4px;right:-4px;font-size:26px;opacity:.08;">${a.icon}</div>
+        <div style="font-size:16px;margin-bottom:4px;">${a.icon}</div>
+        <div style="font-size:22px;font-weight:900;color:${a.col};line-height:1;">${v}</div>
+        <div style="font-size:9px;font-weight:800;color:${a.col};margin:4px 0 6px;line-height:1.3;">${a.lbl}</div>
+        <div style="background:rgba(0,0,0,.1);border-radius:99px;height:4px;overflow:hidden;">
+          <div style="width:${pct}%;background:${a.col};height:100%;border-radius:99px;transition:width .8s ease;"></div>
+        </div>
+        <div style="font-size:9px;color:${a.col};margin-top:3px;font-weight:700;opacity:.85;">${pct}%</div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── SV Summary 3 cards ──
+  const svEl=document.getElementById('db-sv-summary');
+  if(svEl){
+    const svRecs=recs.filter(r=>['approved','sv_accept','in_progress','done'].includes(r.status)||r.kpAt);
+    const svWait=svRecs.filter(r=>['approved','sv_accept'].includes(r.status)).length;
+    const svInPr=svRecs.filter(r=>r.status==='in_progress').length;
+    const svDone=svRecs.filter(r=>r.status==='done').length;
+    const today=new Date(); today.setHours(0,0,0,0);
+    const overdue=svRecs.filter(r=>r.deadline&&new Date(r.deadline)<today&&r.status!=='done').length;
+    svEl.innerHTML=[
+      {icon:'⚒️',val:svWait,  lbl:'รอหัวหน้าดำเนินการ', col:'#92400e',bg:'linear-gradient(135deg,#fffbeb,#fef3c7)',bc:'#fde68a'},
+      {icon:'🔧',val:svInPr,  lbl:'กำลังดำเนินการ',      col:'#1e40af',bg:'linear-gradient(135deg,#eff6ff,#dbeafe)',bc:'#93c5fd'},
+      {icon:'⚠️',val:overdue, lbl:'เลยกำหนดแล้ว',        col:'#dc2626',bg:'linear-gradient(135deg,#fff1f2,#fee2e2)',bc:'#fecaca'},
+    ].map(k=>`
+      <div style="background:${k.bg};border:1.5px solid ${k.bc};border-radius:20px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:28px;margin-bottom:8px;">${k.icon}</div>
+        <div style="font-size:34px;font-weight:900;color:${k.col};line-height:1;">${k.val}</div>
+        <div style="font-size:11px;color:${k.col};margin-top:6px;font-weight:700;">${k.lbl}</div>
+      </div>`).join('');
+  }
+
+  // ── Group Summary Table ──
+  const grpKey=dbView==='area'?'system':'department';
+  const topTitle=document.getElementById('db-top5-title');
+  const grpTitle2=document.getElementById('db-grp-title');
+  const grpCol=document.getElementById('db-grp-col');
+  if(topTitle)topTitle.textContent=dbView==='area'?'📍 RSS แยกตามพื้นที่ 5ส.':'🏢 RSS แยกตามแผนก';
+  if(grpTitle2)grpTitle2.textContent=dbView==='area'?'📋 ตารางติดตามรายละเอียด — พื้นที่':'📋 ตารางติดตามรายละเอียด — แผนก';
+  if(grpCol)grpCol.textContent=dbView==='area'?'พื้นที่ 5ส.':'แผนก';
+  const allGrps=[...new Set(recs.map(r=>r[grpKey]||'(ยังไม่ระบุ)'))].sort();
+  const grpTb=document.getElementById('db-grp-tb');
+  if(grpTb){
+    grpTb.innerHTML=allGrps.map(g=>{
+      const gR=recs.filter(r=>(r[grpKey]||'(ยังไม่ระบุ)')===g);
+      const tot=gR.length,dnG=gR.filter(r=>r.status==='done').length,rem=tot-dnG;
+      const pct=tot?Math.round(dnG/tot*100):0;
+      const sA2=gR.filter(r=>r.severity==='A').length;
+      const sB2=gR.filter(r=>r.severity==='B').length;
+      const sC2=gR.filter(r=>r.severity==='C').length;
+      const allDone=rem===0&&tot>0;
+      const allInProg2=gR.some(r=>['sv_accept','in_progress'].includes(r.status));
+      const stBadge=allDone
+        ?'<span style="background:#d1fae5;color:#065f46;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;">🏆 เสร็จสิ้น</span>'
+        :allInProg2
+        ?'<span style="background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;">⚒️ ดำเนินการ</span>'
+        :'<span style="background:#fefce8;color:#92400e;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;">⏳ รอดำเนินการ</span>';
+      return `<tr style="border-bottom:1px solid #f1f5f9;transition:background .15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:12px 14px;">
+          <div style="font-size:13px;font-weight:800;color:#0f172a;">${g}</div>
+          <div style="margin-top:5px;background:#e2e8f0;border-radius:99px;height:5px;width:120px;overflow:hidden;">
+            <div style="width:${pct}%;background:${pct>=100?'#059669':pct>=50?'#3b82f6':'#f59e0b'};height:100%;border-radius:99px;transition:width .6s;"></div>
+          </div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:2px;">${pct}% เสร็จ</div>
+        </td>
+        <td style="text-align:center;padding:12px 10px;font-size:16px;font-weight:900;color:#1d4ed8;">${tot}</td>
+        <td style="text-align:center;padding:12px 10px;font-size:16px;font-weight:900;color:#059669;">${dnG}</td>
+        <td style="text-align:center;padding:12px 10px;font-size:16px;font-weight:900;color:#dc2626;">${rem}</td>
+        <td style="text-align:center;padding:12px 10px;font-size:15px;font-weight:800;color:#dc2626;">${sA2}</td>
+        <td style="text-align:center;padding:12px 10px;font-size:15px;font-weight:800;color:#d97706;">${sB2}</td>
+        <td style="text-align:center;padding:12px 10px;font-size:15px;font-weight:800;color:#ca8a04;">${sC2}</td>
+        <td style="text-align:center;padding:12px 10px;">
+          <div style="font-size:12px;font-weight:800;color:${pct>=100?'#059669':pct>=50?'#2563eb':'#f59e0b'};">${pct}%</div>
+        </td>
+        <td style="text-align:center;padding:12px 10px;">${stBadge}</td>
+      </tr>`;
+    }).join('')||'<tr><td colspan="9" style="text-align:center;padding:28px;color:#94a3b8;">ยังไม่มีข้อมูล</td></tr>';
+  }
+
+  // ── Recent 5 ──
+  const recTb=document.getElementById('db-recent-tb');
+  if(recTb){
+    const rec5=[...recs].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+    recTb.innerHTML=rec5.length?rec5.map(s=>`
+      <tr style="border-bottom:1px solid #f1f5f9;cursor:pointer;transition:background .15s;" onclick="opM('${s.id}')" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+        <td style="padding:11px 14px;font-size:13px;font-weight:700;color:#0f172a;">${s.name}</td>
+        <td style="padding:11px 10px;font-size:12px;font-weight:600;color:#64748b;">${s.department||'-'}</td>
+        <td style="padding:11px 10px;font-size:12px;font-weight:600;color:#64748b;">${s.system||'-'}</td>
+        <td style="padding:11px 10px;font-size:12px;font-weight:700;color:${s.assignee?'#ea580c':'#94a3b8'};">${s.assignee||'-'}</td>
+        <td style="text-align:center;padding:11px 10px;">${sevb(s.severity)}</td>
+        <td style="text-align:center;padding:11px 10px;">${badge(s.status)}</td>
+        <td style="text-align:right;padding:11px 10px;font-size:12px;font-weight:600;color:${s.kpAt?'#7c3aed':'#94a3b8'};white-space:nowrap;">${s.kpAt?fd(s.kpAt):'-'}</td>
+        <td style="text-align:right;padding:11px 10px;font-size:12px;font-weight:600;color:${s.svRecvDate?'#0891b2':'#94a3b8'};white-space:nowrap;">${s.svRecvDate?fd(s.svRecvDate):'-'}</td>
+        <td style="text-align:right;padding:11px 10px;font-size:12px;font-weight:700;white-space:nowrap;color:${s.deadline?(new Date(s.deadline)<new Date()&&s.status!=='done'?'#dc2626':'#374151'):'#94a3b8'};">
+          ${s.deadline?(new Date(s.deadline)<new Date()&&s.status!=='done'?'⚠️ ':'')+fd(s.deadline):'-'}
+        </td>
+      </tr>`).join('')
+    :'<tr><td colspan="9" style="text-align:center;padding:28px;color:#94a3b8;">ยังไม่มีข้อมูล</td></tr>';
+  }
+}
+
+
+function buildCharts(){renderDB();} // ใช้ renderDB แทน
+function mkC(id,type,labels,data,colors,extra={}){
+  const el=document.getElementById(id);if(!el)return;
+  if(charts[id])charts[id].destroy();
+  const isDnt=type==='doughnut';
+  const isHBar=extra.indexAxis==='y';
+  // gradient bars for vertical bar charts
+  let bgColors=isDnt?colors:colors.map(c=>c+'cc');
+  charts[id]=new Chart(el,{type,
+    data:{labels,datasets:[{
+      data,
+      backgroundColor:bgColors,
+      borderColor:isDnt?'#fff':colors,
+      borderWidth:isDnt?2:0,
+      borderRadius:type==='bar'?5:0,
+      borderSkipped:false,
+      hoverOffset:isDnt?10:0,
+      hoverBackgroundColor:isDnt?colors:colors.map(c=>c+'ff'),
+    }]},
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      animation:{duration:400,easing:'easeOutQuart'},
+      plugins:{
+        legend:{
+          display:isDnt,
+          position:'bottom',
+          labels:{
+            font:{size:11,family:'Sarabun'},
+            boxWidth:10,boxHeight:10,
+            padding:14,
+            usePointStyle:true,pointStyle:'circle'
+          }
+        },
+        tooltip:{
+          backgroundColor:'rgba(15,23,42,.92)',
+          titleFont:{size:12,family:'Sarabun',weight:'bold'},
+          bodyFont:{size:12,family:'Sarabun'},
+          padding:10,cornerRadius:8,
+          displayColors:true,
+          callbacks:{
+            label:ctx=>{
+              const v=isDnt?ctx.parsed:ctx.parsed.y??ctx.parsed;
+              const total=isDnt?ctx.dataset.data.reduce((a,b)=>a+b,0):null;
+              const pct=total?(' ('+Math.round(v/total*100)+'%)'):'';
+              return '  '+v+' เรื่อง'+pct;
+            }
+          }
+        }
+      },
+      scales:type==='bar'?{
+        x:{
+          grid:{display:isHBar,color:'#f8fafc',drawBorder:false},
+          border:{display:false},
+          ticks:{font:{size:11,family:'Sarabun',weight:'600'},maxRotation:0,color:'#94a3b8',padding:4}
+        },
+        y:{
+          grid:{display:!isHBar,color:'#f8fafc',drawBorder:false},
+          border:{display:false},
+          ticks:{font:{size:11,family:'Sarabun',weight:'600'},color:'#94a3b8',padding:4},
+          ...(isHBar?{grid:{display:false}}:{})
+        }
+      }:{},
+      ...extra
+    }
+  });
+}
+
+// RENDER JP/KP/SV
+function renderJP(){
+  populateYearSel();
+  const tb=document.getElementById('jp-tb');if(!tb)return;
+
+  // แยก: รอตรวจ vs ตรวจแล้ว
+  const waiting=recs.filter(r=>r.status==='pending');
+  const checked=recs.filter(r=>['jp_ok','jp_back'].includes(r.status));
+  const others=recs.filter(r=>!['pending','jp_ok','jp_back'].includes(r.status));
+
+  const rowFn=(s,isPending)=>{
+    const dtype=(s.dangerTypes||[]).map(d=>d.replace('อันตรายจาก','')).join(', ')||'-';
+    return `<tr style="background:${isPending?'#faf5ff':'#fff'};border-bottom:1px solid #f1f5f9;">
+      <td style="color:#7c3aed;font-weight:700;font-size:11px;padding:10px 10px;">${s.empId||'-'}</td>
+      <td style="padding:10px 10px;font-weight:600;">${s.name}</td>
+      <td style="padding:10px 10px;color:var(--muted);font-size:12px;">${s.department}</td>
+      <td style="padding:10px 10px;color:var(--muted);white-space:nowrap;font-size:12px;">${fd(s.date)}</td>
+      <td style="padding:10px 10px;">${sevb(s.severity)}</td>
+      <td style="padding:10px 10px;font-size:11px;color:#374151;max-width:140px;"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${dtype}">${dtype}</span></td>
+      <td style="padding:10px 10px;">${badge(s.status)}</td>
+      <td style="padding:10px 10px;">${nextStep(s.status)}</td>
+      <td style="padding:10px 10px;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${isPending?`<button class="btn b-purple" onclick="opJP('${s.id}')">ตรวจสอบ</button>`:''}
+          <button class="btn b-out" onclick="opM('${s.id}')">ดู/PDF</button>
+          <button class="btn" style="background:#0891b2;color:#fff;" onclick="openEditImg('${s.id}')">📷 แก้รูป</button>
+          <button class="btn b-red" onclick="delRec('${s.id}')" title="ลบ">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+  };
+
+  let html='';
+
+  // รอ จป.ตรวจสอบ
+  if(waiting.length){
+    html+=`<tr style="background:#ede9fe;">
+      <td colspan="8" style="padding:7px 12px;font-size:12px;font-weight:800;color:#5b21b6;">
+        ⏳ รอ จป.ตรวจสอบ — ${waiting.length} รายการ
+      </td></tr>`;
+    html+=waiting.map(s=>rowFn(s,true)).join('');
+  }
+
+  // ตรวจสอบแล้ว (jp_ok / jp_back)
+  if(checked.length){
+    html+=`<tr style="background:#f0fdf4;">
+      <td colspan="9" style="padding:7px 12px;font-size:12px;font-weight:800;color:#15803d;cursor:pointer;" onclick="toggleJPChecked()">
+        ✅ ตรวจสอบแล้ว — ${checked.length} รายการ &nbsp;<span id="jp-checked-arrow">▼ คลิกเพื่อซ่อน/แสดง</span>
+      </td></tr>
+    <tbody id="jp-checked-rows">
+      ${checked.map(s=>rowFn(s,false)).join('')}
+    </tbody>`;
+  }
+
+  // ส่งต่อแล้ว (approved/in_progress/done/rejected)
+  if(others.length){
+    html+=`<tr style="background:#f8fafc;">
+      <td colspan="9" style="padding:7px 12px;font-size:12px;font-weight:800;color:#64748b;cursor:pointer;" onclick="toggleJPOthers()">
+        📋 ส่งต่อ/เสร็จสิ้นแล้ว — ${others.length} รายการ &nbsp;<span id="jp-others-arrow">▶ คลิกเพื่อแสดง</span>
+      </td></tr>
+    <tbody id="jp-others-rows" style="display:none;">
+      ${others.map(s=>rowFn(s,false)).join('')}
+    </tbody>`;
+  }
+
+  if(!html){
+    tb.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--dim)">ยังไม่มีข้อมูล</td></tr>`;
+    return;
+  }
+  tb.innerHTML=html;
+}
+function toggleJPChecked(){
+  const el=document.getElementById('jp-checked-rows');
+  const arr=document.getElementById('jp-checked-arrow');
+  if(!el)return;
+  const hidden=el.style.display==='none';
+  el.style.display=hidden?'table-row-group':'none';
+  if(arr)arr.textContent=hidden?'▼ คลิกเพื่อซ่อน/แสดง':'▶ คลิกเพื่อแสดง';
+}
+function toggleJPOthers(){
+  const el=document.getElementById('jp-others-rows');
+  const arr=document.getElementById('jp-others-arrow');
+  if(!el)return;
+  const hidden=el.style.display==='none';
+  el.style.display=hidden?'table-row-group':'none';
+  if(arr)arr.textContent=hidden?'▼ คลิกเพื่อซ่อน/แสดง':'▶ คลิกเพื่อแสดง';
+}
+function renderKP(){
+  const tb=document.getElementById('kp-tb');if(!tb)return;
+
+  // รายการที่รอพิจารณา (jp_ok เท่านั้น)
+  const waiting=recs.filter(r=>r.status==='jp_ok');
+  // รายการที่พิจารณาแล้ว
+  const done=recs.filter(r=>['approved','sv_accept','in_progress','done','rejected'].includes(r.status)&&r.kpAt);
+
+  const rowFn=(s,isPending)=>`<tr style="background:${isPending?'#fffbeb':'#fff'};border-bottom:1px solid #f1f5f9;">
+    <td style="color:#0891b2;font-weight:700;font-size:11px;padding:10px 10px;">${s.empId||'-'}</td>
+    <td style="padding:10px 10px;font-weight:600;">${s.name}</td>
+    <td style="padding:10px 10px;color:var(--muted);font-size:12px;">${s.department}</td>
+    <td style="padding:10px 10px;color:var(--muted);white-space:nowrap;font-size:12px;">${fd(s.date)}</td>
+    <td style="padding:10px 10px;">${sevb(s.severity)}</td>
+    <td style="padding:10px 10px;font-size:11px;color:#7c3aed;max-width:120px;"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${s.jpComment||''}">${s.jpComment||'-'}</span></td>
+    <td style="padding:10px 10px;">${badge(s.status)}</td>
+    <td style="padding:10px 10px;">${nextStep(s.status)}</td>
+    <td style="padding:10px 10px;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${isPending?`<button class="btn b-teal" onclick="opKP('${s.id}')">พิจารณา</button>`:''}
+        <button class="btn b-out" onclick="opM('${s.id}')">ดู/PDF</button>
+      </div>
+    </td>
+  </tr>`;
+
+  let html='';
+
+  // ── ส่วนรอพิจารณา ──
+  if(waiting.length){
+    html+=`<tr style="background:#fef3c7;">
+      <td colspan="9" style="padding:7px 12px;font-size:12px;font-weight:800;color:#92400e;">
+        ⏳ รอการพิจารณา — ${waiting.length} รายการ
+      </td>
+    </tr>`;
+    html+=waiting.map(s=>rowFn(s,true)).join('');
+  }
+
+  // ── ส่วนพิจารณาแล้ว (collapsible) ──
+  if(done.length){
+    html+=`<tr style="background:#f0fdf4;">
+      <td colspan="9" style="padding:7px 12px;font-size:12px;font-weight:800;color:#15803d;cursor:pointer;" onclick="toggleKPDone()">
+        ✅ พิจารณาแล้ว — ${done.length} รายการ &nbsp;<span id="kp-done-arrow">▼ คลิกเพื่อซ่อน/แสดง</span>
+      </td>
+    </tr>
+    <tbody id="kp-done-rows" style="display:table-row-group;">
+      ${done.map(s=>rowFn(s,false)).join('')}
+    </tbody>`;
+  }
+
+  if(!html){
+    tb.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--dim)">รอ จป.ส่งมาพิจารณา</td></tr>`;
+    return;
+  }
+  tb.innerHTML=html;
+}
+function toggleKPDone(){
+  const el=document.getElementById('kp-done-rows');
+  const arr=document.getElementById('kp-done-arrow');
+  if(!el)return;
+  const hidden=el.style.display==='none';
+  el.style.display=hidden?'table-row-group':'none';
+  if(arr)arr.textContent=hidden?'▼ คลิกเพื่อซ่อน/แสดง':'▶ คลิกเพื่อแสดง';
+}
+function svBadge(status){
+  // ใช้ badge() กลางเพื่อให้ตรงกันทุกแท็บ
+  return badge(status);
+}
+function svClearSearch(){
+  const d=document.getElementById('sv-search-dept');
+  const n=document.getElementById('sv-search-name');
+  const s=document.getElementById('sv-search-status');
+  if(d)d.value='';if(n)n.value='';if(s)s.value='';
+  renderSV();
+}
+function renderSV(){
+  const tb=document.getElementById('sv-tb');if(!tb)return;
+  let list=recs.filter(r=>['approved','sv_accept','in_progress','done'].includes(r.status)||r.kpAt);
+
+  // ── กรองตามค้นหา ──
+  const sDept=(document.getElementById('sv-search-dept')?.value||'').toLowerCase().trim();
+  const sName=(document.getElementById('sv-search-name')?.value||'').toLowerCase().trim();
+  const sStat=document.getElementById('sv-search-status')?.value||'';
+  if(sDept) list=list.filter(r=>(r.department||'').toLowerCase().includes(sDept));
+  if(sName) list=list.filter(r=>(r.name||'').toLowerCase().includes(sName)||(r.empId||'').toLowerCase().includes(sName));
+  if(sStat) list=list.filter(r=>r.status===sStat);
+
+  const cnt=document.getElementById('sv-result-count');
+  if(cnt) cnt.textContent=list.length?`พบ ${list.length} รายการ`:'ไม่พบข้อมูล';
+
+  if(!list.length){
+    tb.innerHTML=`<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--dim)">${sDept||sName||sStat?'ไม่พบรายการที่ค้นหา':'รอ คปอ.อนุมัติก่อน'}</td></tr>`;
+    return;
+  }
+
+  // เรียงตาม: รอดำเนินการก่อน → กำหนดเสร็จใกล้สุด
+  list.sort((a,b)=>{
+    const order={approved:0,in_progress:1,done:2};
+    const oa=order[a.status]??3, ob=order[b.status]??3;
+    if(oa!==ob) return oa-ob;
+    return new Date(a.deadline||'9999')-new Date(b.deadline||'9999');
+  });
+
+  tb.innerHTML=list.map(s=>{
+    // วันรับเรื่อง = วันที่ คปอ. อนุมัติ
+    const recvDate=s.kpAt?fd(s.kpAt):'-';
+    // กำหนดเสร็จ — ไฮไลต์แดงถ้าเลยกำหนด
+    const today=new Date(); today.setHours(0,0,0,0);
+    const dl=s.deadline?new Date(s.deadline):null;
+    const isOverdue=dl&&dl<today&&s.status!=='done';
+    const dlStr=s.deadline
+      ?`<span style="color:${isOverdue?'#dc2626':'#374151'};font-weight:${isOverdue?'700':'400'}">${fd(s.deadline)}${isOverdue?' ⚠️':''}</span>`
+      :'-';
+    return `<tr style="border-bottom:1px solid #f1f5f9;">
+      <td style="color:#ea580c;font-weight:700;font-size:11px;padding:10px 10px;">${s.empId||'-'}</td>
+      <td style="padding:10px 10px;font-weight:600;">${s.name}</td>
+      <td style="padding:10px 10px;color:var(--muted);font-size:12px;">${s.department||'-'}</td>
+      <td style="padding:10px 10px;font-size:12px;color:#0891b2;white-space:nowrap;">${recvDate}</td>
+      <td style="padding:10px 10px;font-size:12px;font-weight:600;color:#374151;">${s.assignee||'<span style="color:var(--dim)">ยังไม่ระบุ</span>'}</td>
+      <td style="padding:10px 10px;white-space:nowrap;">${dlStr}</td>
+      <td style="padding:10px 10px;">${sevb(s.severity)}</td>
+      <td style="padding:10px 10px;">${svBadge(s.status)}</td>
+      <td style="padding:10px 10px;">${nextStep(s.status)}</td>
+      <td style="padding:10px 10px;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn b-orange" onclick="opSV('${s.id}')">⚒️ ดำเนินการ</button>
+          <button class="btn b-out" onclick="opM('${s.id}')">ดู/PDF</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// JP ACTIONS
+function opJP(id){
+  selJP=id;const s=recs.find(x=>x.id===id);if(!s)return;
+  document.getElementById('jp-apt').textContent='🗂️ ตรวจสอบ: '+s.name+' | '+fd(s.date);
+  document.getElementById('jp-ai').innerHTML=mkAI(s);
+  document.getElementById('jp-cmt').value=s.jpComment||'';
+  const t=document.getElementById('jp-sig-txt');if(t){t.value=(s.jpSig&&!s.jpSig.startsWith('data:'))?s.jpSig:'';updPre('jp');}
+  // โหลด dangerTypes
+  ['jp-d1','jp-d2','jp-d3','jp-d4','jp-d5','jp-d6'].forEach(cbId=>{
+    const cb=document.getElementById(cbId);
+    if(cb)cb.checked=(s.dangerTypes||[]).includes(cb.value);
+  });
+  // โหลด severity
+  document.querySelectorAll('input[name="jp-sev"]').forEach(r=>{r.checked=r.value===(s.severity||'');});
+  document.getElementById('jp-ap').style.display='block';
+  document.getElementById('jp-ap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function jpDo(status){
+  if(!selJP)return;
+  const cmt=document.getElementById('jp-cmt').value.trim();
+  const sig=getSig('jp');
+  // เก็บ dangerTypes ที่ จป. แก้ไข
+  const newDT=[];
+  ['jp-d1','jp-d2','jp-d3','jp-d4','jp-d5','jp-d6'].forEach(cbId=>{
+    const cb=document.getElementById(cbId);
+    if(cb?.checked)newDT.push(cb.value);
+  });
+  // เก็บ severity ที่ จป. แก้ไข
+  const newSev=document.querySelector('input[name="jp-sev"]:checked')?.value||'';
+  const idx=recs.findIndex(r=>r.id===selJP);
+  if(idx>-1)recs[idx]={...recs[idx],status,jpComment:cmt,jpAt:td(),jpSig:sig,
+    dangerTypes:newDT.length?newDT:recs[idx].dangerTypes,
+    severity:newSev||recs[idx].severity,
+  };
+  await save();clap('jp-ap');renderAll();
+  toast(status==='jp_ok'?'✅ ส่ง คปอ. แล้ว':'↩️ ส่งกลับแล้ว',
+        status==='jp_ok'?'#ecfdf5':'#fef9c3',
+        status==='jp_ok'?'#059669':'#92400e');
+}
+
+// KP ACTIONS
+function opKP(id){
+  selKP=id;const s=recs.find(x=>x.id===id);if(!s)return;
+  document.getElementById('kp-apt').textContent='🏛️ พิจารณา: '+s.name+' | '+fd(s.date);
+  document.getElementById('kp-ai').innerHTML=mkAI(s)+(s.jpComment?`<div style="grid-column:1/-1"><span class="ak">ความเห็น จป.</span><span class="av" style="color:#7c3aed">${s.jpComment}</span></div>`:'');
+  document.getElementById('kp-cmt').value=s.kpComment||'';
+  document.querySelectorAll('input[name="kpt"]').forEach(r=>r.checked=(r.value===(s.kpType||'rss')));
+  const t=document.getElementById('kp-sig-txt');if(t){t.value=(s.kpSig&&!s.kpSig.startsWith('data:'))?s.kpSig:'';updPre('kp');}
+  document.getElementById('kp-ap').style.display='block';
+  document.getElementById('kp-ap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function kpDo(status){
+  if(!selKP)return;
+  const cmt=document.getElementById('kp-cmt').value.trim();
+  const tp=document.querySelector('input[name="kpt"]:checked')?.value||'rss';
+  const sig=getSig('kp');
+  const s=recs.find(r=>r.id===selKP);
+  const idx=recs.findIndex(r=>r.id===selKP);
+  if(idx>-1)recs[idx]={...recs[idx],status,kpComment:cmt,kpAt:td(),kpType:tp,kpSig:sig};
+  await save();clap('kp-ap');renderAll();
+
+  if(status==='approved'){
+    // แจ้งเตือนพิเศษ + กระโดดไปแท็บหัวหน้างาน
+    toast('✅ คปอ.อนุมัติแล้ว! รอหัวหน้ารับเรื่อง 📥','#cffafe','#0e7490');
+    setTimeout(()=>{
+      sw('sv');
+      // Highlight แถวที่เพิ่งอนุมัติในตาราง SV
+      setTimeout(()=>{
+        const rows=document.querySelectorAll('#sv-tb tr');
+        rows.forEach(row=>{
+          if(row.textContent.includes(s?.name||'')){
+            row.style.background='#fef9c3';
+            row.style.transition='background 2s';
+            setTimeout(()=>{row.style.background='';},3000);
+          }
+        });
+      },300);
+    },800);
+  } else {
+    toast('❌ ไม่อนุมัติ','#fee2e2','#dc2626');
+  }
+}
+
+// SV ACTIONS
+async function opSV(id){
+  selSV=id;svImg=null;
+  const idx=recs.findIndex(x=>x.id===id);if(idx<0)return;
+  // ถ้ายัง approved อยู่ → เปลี่ยนเป็น sv_accept (หัวหน้ารับเรื่อง) อัตโนมัติ
+  if(recs[idx].status==='approved'){
+    recs[idx]={...recs[idx], status:'sv_accept',
+      svRecvDate:recs[idx].svRecvDate||new Date().toISOString().split('T')[0]};
+    await save();
+    renderAll();
+  }
+  const s=recs.find(x=>x.id===id);if(!s)return;
+  document.getElementById('sv-apt').textContent='👔 ดำเนินการ: '+s.name+' ('+sid(s.id)+')';
+  document.getElementById('sv-ai').innerHTML=mkAI(s);
+  const wrap=document.getElementById('sv-after-preview');
+  if(wrap){const af=s.afterFixImg||null;if(af&&isV(af)){wrap.style.display='block';wrap.innerHTML=`<div style="font-size:11px;font-weight:700;color:#ea580c;margin-bottom:4px">📷 รูปหลังแก้ไข (บันทึกไว้)</div><img src="${af}" style="max-width:100%;max-height:150px;object-fit:cover;border-radius:8px;border:1.5px solid #fed7aa"/>`;}else wrap.style.display='none';}
+  document.getElementById('sv-kpi').innerHTML=`<div style="font-weight:700;color:#14532d;margin-bottom:4px">✅ อนุมัติโดย ประธาน คปอ. (${fd(s.kpAt)})</div><div style="font-size:13px">${s.kpComment||'อนุมัติ'}${s.kpType?` — <strong>${s.kpType==='rss'?'RSS + ปรับปรุง':'Comment'}</strong>`:''}</div>`;
+  document.getElementById('sv-as').value=s.assignee||'';
+  // วันที่รับเรื่อง: ใช้ที่บันทึกไว้ก่อน ถ้าไม่มีให้ดึงจาก kpAt อัตโนมัติ
+  const autoRecv=s.svRecvDate||(s.kpAt?s.kpAt.split('T')[0]:'');
+  document.getElementById('sv-recv').value=autoRecv;
+  document.getElementById('sv-dl').value=s.deadline||'';
+  document.getElementById('sv-dn').value=s.doneDate||'';document.getElementById('sv-dt').value=s.actionDetail||'';document.getElementById('sv-nt').value=s.svNote||'';
+  document.getElementById('sv-ip').innerHTML='<div style="font-size:24px">📷</div><div style="font-size:11px;color:var(--dim);margin-top:2px">อัปโหลดรูปหลังแก้ไข</div>';
+  const logEl=document.getElementById('sv-log');
+  if(s.editLog?.length){logEl.style.display='block';document.getElementById('sv-logit').innerHTML=s.editLog.slice().reverse().map(l=>`<div class="logit"><span style="font-weight:700;color:#9a3412">${l.note||'อัปเดต'}</span>${l.detail?`<div style="color:var(--muted);font-size:11px;margin-top:2px">${l.detail}</div>`:''}<div style="font-size:10px;color:var(--dim);margin-top:2px">⏰ ${l.at}</div></div>`).join('');}else logEl.style.display='none';
+  document.getElementById('sv-ap').style.display='block';document.getElementById('sv-ap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function svSv(sc2){
+  if(!selSV)return;const idx=recs.findIndex(r=>r.id===selSV);if(idx<0)return;
+  const s=recs[idx];
+  const det=document.getElementById('sv-dt').value.trim(),note=document.getElementById('sv-nt').value.trim();
+  const log={at:now(),note:sc2==='done'?'เสร็จสิ้น':'อัปเดต',detail:det||note};
+  const upd={...s,assignee:document.getElementById('sv-as').value.trim()||s.assignee,svRecvDate:document.getElementById('sv-recv').value||s.svRecvDate,deadline:document.getElementById('sv-dl').value||s.deadline,doneDate:document.getElementById('sv-dn').value||s.doneDate,actionDetail:det||s.actionDetail,svNote:note||s.svNote,status:sc2,editLog:[...(s.editLog||[]),log]};
+  if(svImg)upd.afterFixImg=svImg;
+  recs[idx]=upd;await save();clap('sv-ap');renderAll();
+  toast(sc2==='done'?'🏆 เสร็จสิ้น!':'💾 อัปเดตแล้ว','#fff7ed','#ea580c');
+}
+
+// mkAI
+function mkAI(s){
+  const hasB=isV(s.beforeImg);
+  const hasBefore=hasB?`<img src="${s.beforeImg}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;border:1.5px solid #bfdbfe"/>`
+    :'<div style="height:70px;background:#f1f5f9;border-radius:8px;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;">ไม่มีรูป</div>';
+  const aftSrc=isV(s.afterFixImg)?s.afterFixImg:null; // ใช้เฉพาะ afterFixImg เท่านั้น
+  const hasAfter=aftSrc?`<img src="${aftSrc}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;border:1.5px solid #e9d5ff"/>`
+    :'<div style="height:70px;background:#f1f5f9;border-radius:8px;border:1.5px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;">ยังไม่มีรูปหลังแก้ไข</div>';
+
+  return `
+  <div style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;padding:14px;margin-bottom:12px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+      <div><span class="ak">ชื่อ-นามสกุล</span><span class="av" style="font-weight:700;">${s.name}</span></div>
+      <div><span class="ak">รหัสพนักงาน</span><span class="av">${s.empId||'-'}</span></div>
+      <div><span class="ak">แผนก</span><span class="av">${s.department}</span></div>
+      <div><span class="ak">วันที่แจ้ง</span><span class="av">${fd(s.date)}</span></div>
+      <div><span class="ak">พื้นที่ 5ส.</span><span class="av">${s.system||'-'}</span></div>
+      <div><span class="ak">อุปกรณ์/จุดเกิดเหตุ</span><span class="av">${s.equipment||'-'}</span></div>
+      <div><span class="ak">ระดับอันตราย</span><span class="av" style="font-weight:800;color:${sc(s.severity)}">${s.severity?'ระดับ '+s.severity:'-'}</span></div>
+      <div><span class="ak">สถานะ</span><span class="av">${SCFG[s.status]?.l||s.status}</span></div>
+      <div><span class="ak">ประเภทอันตราย</span><span class="av" style="font-size:11px;">${(s.dangerTypes||[]).join(', ')||'-'}</span></div>
+    </div>
+    ${s.suggestion?`<div style="background:#fff;border-left:4px solid #7c3aed;border-radius:4px;padding:8px 12px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;color:#7c3aed;margin-bottom:4px;">💡 ข้อเสนอแนะของพนักงาน</div>
+      <div style="font-size:13px;color:#1e293b;line-height:1.6;">${s.suggestion}</div>
+    </div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:5px;">📷 รูปก่อนแก้ไข</div>
+        ${hasBefore}
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#7c3aed;margin-bottom:5px;">📷 รูปหลังแก้ไข</div>
+        ${hasAfter}
+      </div>
+    </div>
+  </div>`;
+}
+
+function clap(id){document.getElementById(id).style.display='none';selJP=null;selKP=null;selSV=null;}
+function toast(msg,bg,color){const t=document.createElement('div');t.className='tfl';t.textContent=msg;t.style.cssText=`background:${bg};color:${color};border:1.5px solid ${color};`;document.body.appendChild(t);setTimeout(()=>{if(t.parentNode)t.parentNode.removeChild(t);},3000);}
+
+// MODAL
+async function opM(id){
+  midId=id;
+  let s=recs.find(x=>x.id===id);if(!s)return;
+  // โหลดรูปจาก localStorage ก่อน
+  const m=liL(id);
+  s={...s,
+    beforeImg:  s.beforeImg  ||m.beforeImg  ||null,
+    afterImg:   s.afterImg   ||m.afterImg   ||null,
+    afterFixImg:s.afterFixImg||m.afterFixImg||null,
+    jpSig:      s.jpSig      ||m.jpSig      ||null,
+    kpSig:      s.kpSig      ||m.kpSig      ||null,
+  };
+  // โหลดรูปจาก Firebase ด้วย id เสมอ (ป้องกันรูปสลับ)
+  if(fbUrl){
+    try{
+      const imgs=await fbGetImg(id);
+      if(imgs){
+        s={...s,
+          beforeImg:  s.beforeImg  ||imgs.b ||null,
+          afterImg:   s.afterImg   ||imgs.a ||null,
+          afterFixImg:s.afterFixImg||imgs.f ||null,
+          jpSig:      s.jpSig      ||imgs.js||null,
+          kpSig:      s.kpSig      ||imgs.ks||null,
+        };
+      }
+    }catch(e){}
+  }
+  document.getElementById('mt').textContent='📄 RSS '+sid(s.id)+' — '+s.name;
+  document.getElementById('mb').innerHTML=buildPDF(s);
+  document.getElementById('movl').classList.add('on');
+}
+function clM(){document.getElementById('movl').classList.remove('on');}
+document.getElementById('movl').addEventListener('click',function(e){if(e.target===this)clM();});
+// Firebase modal background click disabled for security
+
+// PRINT
+async function doPrint(){
+  let s=recs.find(x=>x.id===midId);if(!s)return;
+  // โหลดจาก localStorage
+  const m=liL(midId);
+  s={...s,
+    beforeImg:  s.beforeImg  ||m.beforeImg  ||null,
+    afterImg:   s.afterImg   ||m.afterImg   ||null,
+    afterFixImg:s.afterFixImg||m.afterFixImg||null,
+    jpSig:      s.jpSig      ||m.jpSig      ||null,
+    kpSig:      s.kpSig      ||m.kpSig      ||null,
+  };
+  // โหลดรูปจาก Firebase ด้วย id เสมอ ก่อนพิมพ์
+  if(fbUrl){
+    try{
+      const imgs=await fbGetImg(midId);
+      if(imgs){
+        s={...s,
+          beforeImg:  s.beforeImg  ||imgs.b ||null,
+          afterImg:   s.afterImg   ||imgs.a ||null,
+          afterFixImg:s.afterFixImg||imgs.f ||null,
+          jpSig:      s.jpSig      ||imgs.js||null,
+          kpSig:      s.kpSig      ||imgs.ks||null,
+        };
+      }
+    }catch(e){}
+  }
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>RSS ${sid(s.id)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Sarabun',sans-serif;background:#fff;}
+  @page{size:A4 portrait;margin:6mm;}@media print{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .pf{font-family:'Sarabun',sans-serif;font-size:12px;color:#000;background:#fff;border:2px solid #333;width:100%;}
+  .ph{background:linear-gradient(to right,#1a3a8f,#2b5ce6);display:flex;align-items:stretch;}
+  .ph-logo{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px;min-width:68px;}
+  .ph-aam{font-weight:900;font-size:17px;color:#1a3a8f;letter-spacing:1px;border:2px solid #1a3a8f;padding:2px 6px;border-radius:2px;}
+  .ph-tri{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:12px solid #1a3a8f;margin-top:3px;}
+  .ph-t{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;}
+  .ph-t span{font-size:26px;font-weight:900;color:#fff;letter-spacing:2px;font-style:italic;}
+  .pr1{display:grid;grid-template-columns:3fr 2fr 2fr 1.5fr;border-bottom:1px solid #555;}
+  .pr1c{padding:5px 9px;border-right:1px solid #555;}.pr1c:last-child{border-right:none;}
+  .pul{font-size:11px;text-decoration:underline;font-weight:600;}.pval{border-bottom:1px solid #000;min-height:17px;padding-bottom:2px;margin-top:2px;font-size:12.5px;font-weight:600;}
+  .pr2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+  .pr2c{padding:5px 9px;border-right:1px solid #555;}.pr2c:last-child{border-right:none;}
+  .pslbl{font-weight:700;font-size:11.5px;text-decoration:underline;margin-bottom:3px;}
+  .pline{border-bottom:1px solid #666;min-height:17px;font-size:12px;}
+  .pr3{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+  .pr3L{padding:5px 9px;border-right:1px solid #555;}.pr3R{padding:5px 9px;}
+  .pcbg{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-bottom:6px;}
+  .pcbi{display:flex;align-items:center;gap:4px;font-size:11px;}
+  .pcb{width:11px;height:11px;border:1px solid #333;display:inline-flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;}
+  .pcb.ck{background:#1a3a8f;color:#fff;}
+  .psevlbl{font-size:11px;font-weight:700;margin:4px 0 3px;}
+  .psevi{display:flex;align-items:center;gap:5px;font-size:11px;margin-bottom:2px;}
+  .pr4{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+  .pr4c{padding:6px 9px;border-right:1px solid #555;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:200px;}
+  .pr4c:last-child{border-right:none;}
+  .pimlbl{font-size:36px;font-weight:900;color:#1a3a8f;font-style:italic;display:block;margin-bottom:5px;}
+  .pimph{border:1px solid #bbb;width:100%;flex:1;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;background:#f9f9f9;min-height:152px;}
+  .pimact{max-width:100%;max-height:168px;object-fit:contain;display:block;}
+  .pavr{display:flex;align-items:center;gap:7px;padding:5px 9px;border-bottom:1px solid #bbb;font-size:12px;}
+  .pjpr{padding:4px 9px;border-bottom:1px solid #ccc;background:#f3e8ff;font-size:11px;}
+  .pext{padding:4px 9px;border-bottom:1px solid #ccc;background:#fffde7;font-size:11px;}
+  .plog{padding:4px 9px;border-bottom:1px solid #ccc;background:#fff3e0;font-size:10px;}
+  .psgr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #555;}
+  .psgc{padding:8px 9px;text-align:center;border-right:1px solid #555;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+  .psgc:last-child{border-right:none;}
+  .psgtx{font-size:22px;font-style:italic;font-weight:700;color:#1a3a8f;letter-spacing:2px;display:block;margin-bottom:3px;}
+  .psgimg{max-height:52px;max-width:90%;object-fit:contain;display:block;margin:0 auto 3px;}
+  .psgdt{font-size:10px;color:#555;margin-bottom:3px;}
+  .psgln{border-top:1px solid #333;padding-top:3px;font-size:11px;font-weight:700;width:100%;text-align:center;}
+  .pft{display:flex;justify-content:space-between;padding:3px 9px;background:#ebebeb;font-size:10px;color:#555;}
+  </style></head><body>${buildPDF(s,true)}</body></html>`);
+  w.document.close();setTimeout(()=>w.print(),800);
+}
+
+// BUILD PDF
+function buildPDF(s,forPrint=false){
+  const cb=chk=>`<div class="pcb${chk?' ck':''}">${chk?'✓':''}</div>`;
+  const dG=`<div class="pcbg">${DOPT.map((o,i)=>`<div class="pcbi">${cb((s.dangerTypes||[]).includes(o))}<span>${i+1}. ${o}</span></div>`).join('')}</div>`;
+  const svR=[['A','ตาย พิการ หรือสูญเสียอวัยวะ'],['B','บาดเจ็บ หรือหยุดการผลิต'],['C','บาดเจ็บเล็กน้อย (ไม่หยุดงาน)']]
+    .map(([lv,ds])=>`<div class="psevi">${cb(s.severity===lv)}<strong>ระดับ ${lv} :</strong><span>${ds}</span></div>`).join('');
+  // ── รูปภาพ: beforeImg = ก่อน, afterFixImg/afterImg = หลัง ──
+  const bI=isV(s.beforeImg)
+    ?`<img src="${s.beforeImg}" class="pimact" style="-webkit-print-color-adjust:exact;print-color-adjust:exact"/>`
+    :`<div class="pimph">รูปภาพ</div>`;
+  // afterFixImg = รูปหลังแก้ไขที่หัวหน้าอัปโหลด (ใช้อันเดียวเท่านั้น)
+  const afterSrc=isV(s.afterFixImg)?s.afterFixImg:null;
+  const aI=afterSrc
+    ?`<img src="${afterSrc}" class="pimact" style="-webkit-print-color-adjust:exact;print-color-adjust:exact"/>`
+    :`<div class="pimph">รูปภาพ</div>`;
+  // ── ลายเซ็น คปอ. แสดงเฉพาะเมื่อ คปอ. อนุมัติแล้ว (มี kpAt) ──
+  const wasApproved=['approved','sv_accept','in_progress','done','rejected'].includes(s.status)&&s.kpAt;
+  const apvR=wasApproved&&s.kpType!=='comment'&&s.status!=='rejected';
+  const apvC=wasApproved&&s.kpType==='comment'&&s.status!=='rejected';
+  const apvX=s.status==='rejected'&&s.kpAt;
+  const jpR=s.jpComment?`<div class="pjpr"><strong>จป.วิชาชีพ (${fd(s.jpAt)}):</strong> ${s.jpComment}</div>`:'';
+  const exR=(s.assignee||s.deadline||s.actionDetail)?`<div class="pext">${s.assignee?`<strong>ผู้รับผิดชอบ:</strong> ${s.assignee}&emsp;`:''}${s.deadline?`<strong>กำหนด:</strong> ${fd(s.deadline)}&emsp;`:''}${s.doneDate?`<strong>เสร็จ:</strong> ${fd(s.doneDate)}`:''}${s.actionDetail?`<br><strong>วิธีการ:</strong> ${s.actionDetail}`:''}</div>`:'';
+  const lgR=s.editLog?.length?`<div class="plog"><strong>ประวัติ:</strong> ${s.editLog.map(l=>`[${l.at}] ${l.note}${l.detail?' — '+l.detail:''}`).join(' · ')}</div>`:'';
+  // sig display — text or canvas image
+  function sigDisp(sigVal){
+    if(!sigVal)return'<div style="flex:1;min-height:40px"></div>';
+    if(sigVal.startsWith('data:'))return`<img src="${sigVal}" class="psgimg"/>`;
+    return`<span class="psgtx">${sigVal}</span>`;
+  }
+  return`<div class="pf">
+  <div class="ph"><div class="ph-logo"><div class="ph-aam">AAM</div><div class="ph-tri"></div></div><div class="ph-t"><span>RSS : Risk Safety Suggestion</span></div></div>
+  <div class="pr1">
+    <div class="pr1c"><div class="pul">ชื่อ - นามสกุล</div><div class="pval">${s.name||''}</div></div>
+    <div class="pr1c"><div class="pul">รหัสพนักงาน</div><div class="pval">${s.empId||''}</div></div>
+    <div class="pr1c"><div class="pul">แผนก</div><div class="pval">${s.department||''}</div></div>
+    <div class="pr1c"><div class="pul">วันที่</div><div class="pval">${fd(s.date)}</div></div>
+  </div>
+  <div class="pr2">
+    <div class="pr2c"><div class="pslbl">1. ระบุงานที่ทำ และพื้นที่ปฏิบัติงาน</div><div class="pline">${s.system||''}</div></div>
+    <div class="pr2c"><div class="pslbl">2. ระบุเครื่องจักร/อุปกรณ์ ที่ทำให้เกิดอันตราย</div><div class="pline">${s.equipment||''}</div></div>
+  </div>
+  <div class="pr3">
+    <div class="pr3L"><div class="pslbl">3. ระบุอันตราย (stop 6 type)</div>${dG}<div class="psevlbl">การประเมินความรุนแรง</div><div style="margin-left:8px">${svR}</div></div>
+    <div class="pr3R"><div class="pslbl">4. ข้อเสนอแนะ เพื่อปรับปรุง</div><div style="min-height:95px;font-size:12px;line-height:1.7;padding:2px 0">${s.suggestion||''}</div></div>
+  </div>
+  <div class="pr4">
+    <div class="pr4c"><span class="pimlbl">ก่อน</span>${bI}</div>
+    <div class="pr4c"><span class="pimlbl">หลัง</span>${aI}</div>
+  </div>
+  ${jpR}${exR}
+  <div class="pavr">${cb(apvR)}<span style="text-decoration:underline;font-weight:600">อนุมัติ ให้เป็นหัวข้อ RSS และทำการปรับปรุง</span></div>
+  <div class="pavr">${cb(apvC)}<span style="text-decoration:underline;font-weight:600">อนุมัติ ให้เป็นหัวข้อ Comment</span></div>
+  <div class="pavr">${cb(apvX)}<span style="text-decoration:underline;font-weight:600">ไม่อนุมัติ เนื่องจาก</span>${apvX&&s.kpComment?`<span style="color:#cc0000;margin-left:6px">${s.kpComment}</span>`:''}</div>
+  ${lgR}
+  <div class="psgr">
+    <div class="psgc">
+      ${s.jpAt?sigDisp(s.jpSig):'<div style="flex:1;min-height:40px"></div>'}
+      ${s.jpAt?`<div class="psgdt">วันที่ ${fd(s.jpAt)}</div>`:''}
+      <div class="psgln">จป.วิชาชีพ</div>
+    </div>
+    <div class="psgc">
+      ${(s.kpAt&&['approved','sv_accept','in_progress','done','rejected'].includes(s.status))?sigDisp(s.kpSig):'<div style="flex:1;min-height:40px"></div>'}
+      ${(s.kpAt&&['approved','sv_accept','in_progress','done','rejected'].includes(s.status))?`<div class="psgdt">วันที่ ${fd(s.kpAt)}</div>`:''}
+      <div class="psgln">ประธาน คปอ./ประธานกิจกรรม RSS</div>
+    </div>
+  </div>
+  <div class="pft"><span>DAR NO.: SF-24-002</span><span>DOC. NO.: FM-SF-001 Rev.:04 &nbsp; Effective Date: 12/02/2024</span></div>
+</div>`;
+}
+
+// ── Edit Image Modal ──
+let eimgId=null, eimgBefore=null, eimgAfter=null;
+
+async function openEditImg(id){
+  eimgId=id;
+  const s=recs.find(r=>r.id===id);if(!s)return;
+  // โหลดรูปล่าสุดจาก Firebase
+  let before=s.beforeImg||null, after=s.afterFixImg||null;
+  if(fbUrl){
+    try{
+      const imgs=await fbGetImg(id);
+      if(imgs){before=imgs.b||before; after=imgs.f||after;}
+    }catch(e){}
+  }
+  eimgBefore=before; eimgAfter=after;
+  // แสดงชื่อ
+  const nm=document.getElementById('eimg-name');
+  if(nm)nm.textContent=s.name+' ('+sid(id)+')';
+  // แสดง preview
+  showEimgPreview('before',before);
+  showEimgPreview('after',after);
+  // เปิด modal
+  const ov=document.getElementById('eimg-overlay');
+  if(ov){ov.style.display='flex';}
+}
+function showEimgPreview(side,src){
+  const el=document.getElementById('eimg-'+side+'-preview');
+  if(!el)return;
+  if(src&&src.startsWith('http')||src&&src.startsWith('data:')){
+    el.innerHTML=`<img src="${src}" style="max-width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:2px solid ${side==='before'?'#bfdbfe':'#ddd6fe'};display:block;"/>`;
+  } else {
+    el.innerHTML=`<div style="height:80px;background:#f8fafc;border-radius:10px;border:2px dashed #e2e8f0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">ไม่มีรูปภาพ</div>`;
+  }
+}
+function previewEditImg(side,inp){
+  const file=inp.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    const dataUrl=e.target.result;
+    // compress
+    const compressed=await new Promise(res=>{
+      const img=new Image();
+      img.onload=()=>{
+        const MAX=900,q=0.75;
+        let w=img.width,h=img.height;
+        if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+        if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        res(cv.toDataURL('image/jpeg',q));
+      };
+      img.src=dataUrl;
+    });
+    // upload to ImgBB
+    try{
+      const fd=new FormData();fd.append('image',compressed.split(',')[1]);
+      const r=await fetch('https://api.imgbb.com/1/upload?key='+IMGBB_KEY,{method:'POST',body:fd});
+      const d=await r.json();
+      if(d.success){
+        const url=d.data.url;
+        if(side==='before')eimgBefore=url;
+        else eimgAfter=url;
+        showEimgPreview(side,url);
+        toast('✅ อัปโหลดรูปสำเร็จ','#ecfdf5','#059669');
+      }
+    }catch(err){
+      // fallback: use dataUrl
+      if(side==='before')eimgBefore=compressed;
+      else eimgAfter=compressed;
+      showEimgPreview(side,compressed);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function clearEditImg(side){
+  if(side==='before')eimgBefore=null;
+  else eimgAfter=null;
+  showEimgPreview(side,null);
+}
+async function saveEditImg(){
+  if(!eimgId)return;
+  const idx=recs.findIndex(r=>r.id===eimgId);
+  if(idx<0)return;
+  // อัปเดต record
+  recs[idx]={...recs[idx],
+    beforeImg:  eimgBefore!==null?eimgBefore:recs[idx].beforeImg,
+    afterFixImg:eimgAfter!==null?eimgAfter:recs[idx].afterFixImg,
+  };
+  // บันทึก local cache
+  siL(eimgId,{
+    beforeImg:recs[idx].beforeImg,
+    afterImg:recs[idx].afterImg,
+    afterFixImg:recs[idx].afterFixImg,
+    jpSig:recs[idx].jpSig,
+    kpSig:recs[idx].kpSig
+  });
+  // บันทึก Firebase
+  if(fbUrl){
+    try{
+      const imgs={};
+      if(recs[idx].beforeImg)  imgs.b =recs[idx].beforeImg;
+      if(recs[idx].afterImg)   imgs.a =recs[idx].afterImg;
+      if(recs[idx].afterFixImg)imgs.f =recs[idx].afterFixImg;
+      if(recs[idx].jpSig)      imgs.js=recs[idx].jpSig;
+      if(recs[idx].kpSig)      imgs.ks=recs[idx].kpSig;
+      await fetch(fbWriteUrl('rssimg/'+eimgId),{
+        method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(imgs)
+      });
+    }catch(e){console.warn('img save err',e);}
+  }
+  await save();
+  closeEditImg();
+  renderAll();
+  toast('✅ บันทึกรูปภาพเรียบร้อยแล้ว','#ecfdf5','#059669');
+}
+function closeEditImg(){
+  const ov=document.getElementById('eimg-overlay');
+  if(ov)ov.style.display='none';
+  eimgId=null;eimgBefore=null;eimgAfter=null;
+}
+
+async function delRec(id){
+  const s=recs.find(r=>r.id===id);
+  if(!s)return;
+  if(!confirm('ลบรายการ "'+s.name+'" ('+fd(s.date)+') ?\nการลบไม่สามารถย้อนกลับได้'))return;
+  recs=recs.filter(r=>r.id!==id);
+  try{const imgs=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');delete imgs[id];localStorage.setItem(IMG_KEY,JSON.stringify(imgs));}catch(e){}
+  if(fbUrl){
+    try{await fetch(fbWriteUrl('rssimg/'+id),{method:'DELETE'});}catch(e){}
+  }
+  await save();
+  renderAll();
+  toast('🗑️ ลบรายการเรียบร้อย','#fee2e2','#dc2626');
+}
+
+// ── Bulk Delete by Year ──
+function populateYearSel(){
+  const sel=document.getElementById('del-year-sel');
+  if(!sel)return;
+  const years=[...new Set(recs.map(r=>{
+    const d=new Date(r.date||r.createdAt);
+    return isNaN(d)?null:d.getFullYear();
+  }).filter(Boolean))].sort((a,b)=>b-a);
+  const cur=new Date().getFullYear();
+  // เพิ่มปีที่มีข้อมูล + ปีปัจจุบันถ้ายังไม่มี
+  const allYears=[...new Set([...years])];
+  sel.innerHTML=allYears.length
+    ? allYears.map(y=>`<option value="${y}">${y} (${recs.filter(r=>{const d=new Date(r.date||r.createdAt);return d.getFullYear()===y;}).length} รายการ)</option>`).join('')
+    : '<option value="">ยังไม่มีข้อมูล</option>';
+  updateDelYearCount();
+}
+
+function updateDelYearCount(){
+  const sel=document.getElementById('del-year-sel');
+  const cnt=document.getElementById('del-year-count');
+  if(!sel||!cnt)return;
+  const y=parseInt(sel.value);
+  if(!y){cnt.textContent='';return;}
+  const n=recs.filter(r=>{const d=new Date(r.date||r.createdAt);return d.getFullYear()===y;}).length;
+  cnt.textContent=n?`พบข้อมูลปี ${y} จำนวน ${n} รายการ — จะถูกลบทั้งหมดเมื่อกดปุ่ม`:'ไม่พบข้อมูลในปีนี้';
+}
+
+async function bulkDelYear(){
+  // ตรวจสิทธิ์
+  if(currentRole!=='master'&&currentRole!=='jp'){
+    toast('⛔ เฉพาะ Master / จป. เท่านั้น','#fee2e2','#dc2626');return;
+  }
+  const sel=document.getElementById('del-year-sel');
+  const y=parseInt(sel?.value);
+  if(!y){toast('⚠️ กรุณาเลือกปีก่อน','#fef9c3','#92400e');return;}
+  const toDelete=recs.filter(r=>{
+    const d=new Date(r.date||r.createdAt);
+    return d.getFullYear()===y;
+  });
+  if(!toDelete.length){toast('ไม่พบข้อมูลในปี '+y,'#f1f5f9','#64748b');return;}
+  if(!confirm(`⚠️ ยืนยันลบข้อมูลปี ${y} จำนวน ${toDelete.length} รายการ?
+
+การลบไม่สามารถย้อนกลับได้!`))return;
+  if(!confirm(`ยืนยันอีกครั้ง — ลบข้อมูล ${toDelete.length} รายการของปี ${y} ถาวร?`))return;
+
+  // ลบ images ใน Firebase และ localStorage
+  const imgCache=JSON.parse(localStorage.getItem(IMG_KEY)||'{}');
+  for(const r of toDelete){
+    delete imgCache[r.id];
+    if(fbUrl){
+      try{await fetch(fbWriteUrl('rssimg/'+r.id),{method:'DELETE'});}catch(e){}
+    }
+  }
+  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgCache));}catch(e){}
+
+  // ลบออกจาก recs
+  recs=recs.filter(r=>{
+    const d=new Date(r.date||r.createdAt);
+    return d.getFullYear()!==y;
+  });
+
+  await save();
+  renderAll();
+  toast(`🗑️ ลบข้อมูลปี ${y} จำนวน ${toDelete.length} รายการเรียบร้อย`,'#fee2e2','#dc2626');
+}
+let allFlt='all';
+// เก็บ list ที่กรองแล้วเพื่อใช้ใน printAllResults
+let allFilteredList=[];
+
+function setAllFlt(f){
+  allFlt=f;
+  document.querySelectorAll('[id^="af-"]').forEach(b=>{
+    b.style.background=b.id==='af-'+f?'#0891b2':'';
+    b.style.color=b.id==='af-'+f?'#fff':'';
+    b.style.borderColor=b.id==='af-'+f?'#0891b2':'';
+  });
+  renderAll();
+}
+
+function clearAllSearch(){
+  ['all-search','all-search-dept','all-search-area'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+  const sev=document.getElementById('all-search-sev');if(sev)sev.value='';
+  allFlt='all';
+  renderAll();
+}
+
+function printAllResults(){
+  if(!allFilteredList.length){alert('ไม่มีข้อมูลสำหรับพิมพ์');return;}
+  // เปิด PDF ทีละใบแบบ sequential
+  let idx=0;
+  function next(){
+    if(idx>=allFilteredList.length)return;
+    const s=allFilteredList[idx++];
+    const imgData=liL(s.id);
+    const rec={...s,beforeImg:s.beforeImg||imgData.beforeImg||null,afterImg:s.afterImg||imgData.afterImg||null,
+      afterFixImg:s.afterFixImg||imgData.afterFixImg||null,jpSig:s.jpSig||imgData.jpSig||null,kpSig:s.kpSig||imgData.kpSig||null};
+    const w=window.open('','_blank');
+    if(!w){alert('กรุณาอนุญาต popup ก่อนครับ');return;}
+    w.document.write('<html><head><title>RSS '+rec.id+'</title><style>body{margin:0;}</style></head><body>');
+    w.document.write(buildPDF(rec));
+    w.document.write('</body></html>');
+    w.document.close();
+    w.onload=()=>{w.print();};
+    setTimeout(next,300);
+  }
+  if(allFilteredList.length>1&&!confirm('พิมพ์ '+allFilteredList.length+' รายการ ใช่ไหมครับ?'))return;
+  next();
+}
+
+function renderAllPanel(){
+  const tb=document.getElementById('all-tb');if(!tb)return;
+  const sub=document.getElementById('all-sub');
+  const search=(document.getElementById('all-search')?.value||'').trim().toLowerCase();
+  const dept=(document.getElementById('all-search-dept')?.value||'').trim().toLowerCase();
+  const area=(document.getElementById('all-search-area')?.value||'').trim().toLowerCase();
+  const sev=(document.getElementById('all-search-sev')?.value||'').trim();
+
+  // กรองตามบทบาท: พนักงานทั่วไปเห็นเฉพาะของตัวเอง
+  let list=currentRole==='emp'&&currentEmpId
+    ? recs.filter(r=>r.empId===currentEmpId)
+    : [...recs];
+
+  if(sub){
+    sub.textContent=currentRole==='emp'&&currentEmpId
+      ? '👤 แสดงเฉพาะ RSS ของรหัสพนักงาน '+currentEmpId
+      : '📂 แสดง RSS ทั้งหมด '+(recs.length)+' รายการ';
+  }
+
+  // stat cards (จากทั้งหมด ไม่กรอง)
+  const scs=document.getElementById('all-scs');
+  if(scs){
+    const allList=currentRole==='emp'&&currentEmpId?recs.filter(r=>r.empId===currentEmpId):[...recs];
+    const done=allList.filter(r=>r.status==='done').length;
+    const pending=allList.filter(r=>r.status==='pending').length;
+    const approved=allList.filter(r=>['approved','in_progress','done'].includes(r.status)).length;
+    scs.innerHTML=`
+      <div class="sc" style="border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff,#fff);cursor:pointer" onclick="setAllFlt('all')">
+        <div style="font-size:20px;margin-bottom:4px">📋</div><div class="sv" style="color:#1d4ed8">${allList.length}</div><div class="sl">ทั้งหมด</div></div>
+      <div class="sc" style="border-color:#fde68a;background:linear-gradient(135deg,#fefce8,#fff);cursor:pointer" onclick="setAllFlt('pending')">
+        <div style="font-size:20px;margin-bottom:4px">⏳</div><div class="sv" style="color:#d97706">${pending}</div><div class="sl">รอ จป.</div></div>
+      <div class="sc" style="border-color:#bbf7d0;background:linear-gradient(135deg,#f0fdf4,#fff);cursor:pointer" onclick="setAllFlt('approved')">
+        <div style="font-size:20px;margin-bottom:4px">⏳</div><div class="sv" style="color:#92400e">${approved}</div><div class="sl">รอหัวหน้าดำเนินการ</div></div>
+      <div class="sc" style="border-color:#a5f3fc;background:linear-gradient(135deg,#ecfeff,#fff);cursor:pointer" onclick="setAllFlt('done')">
+        <div style="font-size:20px;margin-bottom:4px">🏆</div><div class="sv" style="color:#0891b2">${done}</div><div class="sl">เสร็จสิ้น</div></div>`;
+  }
+
+  // highlight active filter
+  document.querySelectorAll('[id^="af-"]').forEach(b=>{
+    b.style.background=b.id==='af-'+allFlt?'#0891b2':'';
+    b.style.color=b.id==='af-'+allFlt?'#fff':'';
+    b.style.borderColor=b.id==='af-'+allFlt?'#0891b2':'';
+  });
+
+  // กรองสถานะ
+  if(allFlt!=='all') list=list.filter(r=>r.status===allFlt);
+  // กรอง search ต่างๆ
+  if(search) list=list.filter(r=>(r.name||'').toLowerCase().includes(search)||(r.empId||'').toLowerCase().includes(search));
+  if(dept)   list=list.filter(r=>(r.department||'').toLowerCase().includes(dept));
+  if(area)   list=list.filter(r=>(r.system||'').toLowerCase().includes(area));
+  if(sev)    list=list.filter(r=>r.severity===sev);
+
+  // เก็บ list ที่กรองแล้ว
+  allFilteredList=[...list];
+
+  // แสดงจำนวน
+  const cnt=document.getElementById('all-count');
+  if(cnt) cnt.textContent=`พบ ${list.length} รายการ${list.length!==recs.length?' (จาก '+recs.length+' ทั้งหมด)':''}`;
+
+  if(!list.length){
+    tb.innerHTML=`<tr><td colspan="10"><div style="text-align:center;padding:36px;color:var(--dim)"><div style="font-size:36px;margin-bottom:8px">📭</div>ไม่พบข้อมูลที่ค้นหา</div></td></tr>`;
+    return;
+  }
+  tb.innerHTML=list.map((s,i)=>`<tr>
+    <td style="color:var(--muted);font-size:11px">${i+1}</td>
+    <td style="color:#1d4ed8;font-weight:700;font-size:11px">${s.empId||'-'}</td>
+    <td style="font-weight:600">${s.name}</td>
+    <td style="color:var(--muted);font-size:12px">${s.department}</td>
+    <td style="color:var(--muted);font-size:12px">${s.system||'-'}</td>
+    <td style="color:var(--muted);white-space:nowrap;font-size:12px">${fd(s.date)}</td>
+    <td>${sevb(s.severity)}</td>
+    <td>${badge(s.status)}</td>
+    <td>${nextStep(s.status)}</td>
+    <td><button class="btn b-blue" onclick="opM('${s.id}')">📄 ดู PDF</button></td>
+  </tr>`).join('');
+}
+function renderAll(){renderDB();renderJP();renderKP();renderSV();renderAllPanel();}
+document.getElementById('fdt').value=new Date().toISOString().split('T')[0];
+updFBSt();load().then(()=>startAutoRefresh());sf('all');
+setInterval(load,8000);
+</script>
+</body>
+</html>
